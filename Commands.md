@@ -1,0 +1,12 @@
+CommandBus usage
+- @Command annotation
+    - For types (parent) and methods (sub)
+    - For single methods
+    - Context
+        - Flags
+        - Argument/flag types
+- CommandContext
+    - Automatic argument/flag parsing
+    - tryCreate
+    - Custom parsers
+    - Source information
