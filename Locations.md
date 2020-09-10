@@ -1,0 +1,4 @@
+Locations
+- WorldStorageService
+- Locations
+    - Vectors
