@@ -6,3 +6,4 @@ Text API
 - Interaction actions
     - (Shift) Click
     - Hover
+- Pagination
