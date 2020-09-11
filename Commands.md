@@ -5,6 +5,9 @@ CommandBus usage
     - Context
         - Flags
         - Argument/flag types
+    - Method arguments
+        - CommandSource, Console, & Player
+        - Context
 - CommandContext
     - Automatic argument/flag parsing
     - tryCreate
