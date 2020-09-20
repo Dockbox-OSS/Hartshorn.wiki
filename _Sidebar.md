@@ -1,20 +1,21 @@
+# DarwinServer
   - [About](https://github.com/GuusLieben/DarwinServer/wiki)
   - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
-  - [File management](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
+  - ## File management
     - [Data files](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
     - [Bulk data files](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
     - [Configuration files](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
-  - [Future APIs]
+  - ## Future APIs
     - [Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
     - [Chest UI](https://github.com/GuusLieben/DarwinServer/wiki/Chest-UI)
     - [Entities](https://github.com/GuusLieben/DarwinServer/wiki/Entities)
     - [Items](https://github.com/GuusLieben/DarwinServer/wiki/Items)
-  - [Utilities]
+  - ## Utilities
     - [Commands](https://github.com/GuusLieben/DarwinServer/wiki/Commands)
     - [Events](https://github.com/GuusLieben/DarwinServer/wiki/Events)
     - [Discord Integration](https://github.com/GuusLieben/DarwinServer/wiki/Discord)
     - [Text](https://github.com/GuusLieben/DarwinServer/wiki/Text)
-  - [Objects]
+  - ## Objects
     - [Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
     - [Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - [Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
