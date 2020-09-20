@@ -22,8 +22,9 @@ Exceptional<String> exceptional = Exceptional.ofSupplier(() -> {
 
 // You can create an exception using .of
 // This method takes either both a value and a Throwable, only the value, or only a Throwable
-Exceptional<String> exceptional = Exceptional.of("Value", new UnsupportedOperationException());
-
+Exceptional<String> exceptional = Exceptional.of("Value", new UnsupportedOperationException()); // Both value and error are present
+Exceptional<String> exceptional = Exceptional.of("Value"); // Value is present, error is not
+Exceptional<String> exceptional = Exceptional.of(new UnsupportedOperationException()); // Error is present, value is not
 
 // Similar to how you check if a value is present, you can use .errorPresent() 
 // to see if a Throwable type is present
@@ -48,9 +49,9 @@ exceptional.rethrow();
 // Exceptionals return their instance after a presence supplier. This way you can chain
 // value and error checks.
 exceptional.ifPresent(value -> {
-    
+    // ...
 }).ifErrorPresent(error -> {
-    
+    // ...
 });
 
 
