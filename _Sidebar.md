@@ -19,5 +19,6 @@
     - [Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
     - [Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - [Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
-  - [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
-  - [Server Referencing](https://github.com/GuusLieben/DarwinServer/wiki/Server-Functions)
+  - ## Other
+    - [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
+    - [Server Referencing](https://github.com/GuusLieben/DarwinServer/wiki/Server-Functions)
