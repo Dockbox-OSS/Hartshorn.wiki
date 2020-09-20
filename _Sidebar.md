@@ -16,7 +16,7 @@
     - *[Discord Integration](https://github.com/GuusLieben/DarwinServer/wiki/Discord)
     - *[Text](https://github.com/GuusLieben/DarwinServer/wiki/Text)
   - ## Objects
-    - *[Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
+    - [Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
     - *[Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - *[Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
   - ## Other
