@@ -1,0 +1,22 @@
+- DarwinServer
+  - Extensions
+  - File management
+    - Data files
+    - Bulk data files
+    - Configuration files
+  - Future APIs
+    - Bossbars
+    - Chest UI
+    - Entities
+    - Items
+  - Utilities
+    - Commands
+    - Events
+    - Discord Integration
+    - Text
+  - Objects
+    - Exceptional
+    - Players
+    - Locations
+  - I18N & I10N
+  - Server Referencing
