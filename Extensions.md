@@ -1,4 +1,3 @@
-# Extensions
 DarwinServer is designed as a framework providing developers the ability to easily extend on functionality provided by the framework. To allow easy integration with DarwinServer, you can write extensions in two different ways; _integrated_ and _external_.
 Both get access to the same functionality, but carry minor differences in the way they are developed.
 
