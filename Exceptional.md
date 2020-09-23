@@ -60,4 +60,26 @@ exceptional.ifPresent(value -> {
 exceptional.ifPresent(value -> {
     // ...
 }).rethrow();
+
+// You can also check if a value is absent, and provide a Runnable to use if it is
+boolean isAbsent = exceptional.isAbsent();
+exceptional.ifAbsent(() -> {
+    // ...
+});
+
+// If you want to check if an error is absent, you can use .ifErrorAbsent()
+exceptional.ifErrorAbsent(() -> {
+    // ...
+});
+
+// Like the .ifErrorPresent() method, .ifAbsent() and .ifErrorAbsent() can also be chained
+exceptional.ifPresent(value -> {
+    // ...
+}).ifAbsent(() -> {
+    // ...
+}).ifErrorPresent(error -> {
+    // ...
+}).ifErrorAbsent(() -> {
+    // ...
+});
 ```
