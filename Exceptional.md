@@ -26,6 +26,7 @@ Exceptional<String> exceptional = Exceptional.of("Value", new UnsupportedOperati
 Exceptional<String> exceptional = Exceptional.of("Value"); // Value is present, error is not
 Exceptional<String> exceptional = Exceptional.of(new UnsupportedOperationException()); // Error is present, value is not
 
+
 // Similar to how you check if a value is present, you can use .errorPresent() 
 // to see if a Throwable type is present
 boolean isErrorPresent = exceptional.errorPresent();
@@ -46,7 +47,8 @@ exceptional.ifErrorPresent(error -> {
 exceptional.rethrow();
 
 // It is also possible to get a value or rethrow the throwable in a chain
-Object o = exceptional.rethrow().get();
+String o = exceptional.rethrow().get();
+
 
 // Exceptionals return their instance after a presence supplier. This way you can chain
 // value and error checks.
@@ -62,6 +64,7 @@ exceptional.ifPresent(value -> {
 exceptional.ifPresent(value -> {
     // ...
 }).rethrow();
+
 
 // You can also check if a value is absent, and provide a Runnable to use if it is
 boolean isAbsent = exceptional.isAbsent();
