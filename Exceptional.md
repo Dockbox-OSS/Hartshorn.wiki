@@ -45,6 +45,8 @@ exceptional.ifErrorPresent(error -> {
 // If you want to direct the error to the method calling yours, you can use .rethrow()
 exceptional.rethrow();
 
+// It is also possible to get a value or rethrow the throwable in a chain
+Object o = exceptional.rethrow().get();
 
 // Exceptionals return their instance after a presence supplier. This way you can chain
 // value and error checks.
