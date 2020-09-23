@@ -1,4 +1,4 @@
-# DarwinServer
+# Selene
   - *[About](https://github.com/GuusLieben/DarwinServer/wiki)
   - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
   - ## File management
