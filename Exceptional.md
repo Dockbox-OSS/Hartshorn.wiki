@@ -1,4 +1,4 @@
-Since Java 1.8 introduced the `Optional<T>` type, null safe operations can more easily be enfored by returning this type instead of a nullable value.  
+Since Java 1.8 introduced the `Optional<T>` type, null safe operations can more easily be enforced by returning this type instead of a nullable value.  
 However sometimes it is useful for developers to know why a certain value was not returned (absent), usually this is because of an exception inside a method.
 
 To resolve this, Selene introduces the `Exceptional<T>` type. It is designed similar to `Optional<T>`, with the addition of it being able to store a `Throwable` alongside any value.  
