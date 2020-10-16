@@ -107,3 +107,5 @@ ConfigurateManager cm = Selene.getInstance(ConfigurateManager.class);
 Path cf = cm.getConfigFile(super.getExtension(DemoExtension.class));
 cm.writeFileContent(cf, sec);
 ```
+
+Occassionally it may be useful to know whether or not a file write was successful, in which case you can use the returned `Exceptional<Boolean>` of `#writeFileContent`, returning `true` if the file write was successful, or `false` accompanied by the associated `Exception` if it was not.
