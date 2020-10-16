@@ -37,7 +37,7 @@ Path categoryConfigFile = cm.getConfigFile(ex, "categories");
 ```
 
 # Preparing data models
-As the file framework is based around Configurate, it is easy to create data models. Selene adds additional supported data types, making it easy to store complex models. Data models can be designed as a normal Java or Kotlin class, holding _Nullable_ attributes/fields. To mark a type as data type, it should be annotated with `@ConfigSerializable`, with any configurable fields having at least the `@Setting` annotation.
+As the file framework is based around Configurate, it is easy to create data models. Selene adds additional supported data types, making it easy to store complex models. Data models can be designed as a normal Java or Kotlin class, holding _Nullable_ attributes/fields. To mark a type as data type, it should be annotated with `@ConfigSerializable`, with any configurable fields having at least the `@Setting` annotation. By providing a value to a field when defining it, the value will be used as a default if there is no value present in a file.
 
 Additionally, Neutrino adds several extra annotations which can be used on `@Setting` annotated fields.
 - `Default` annotation, for specifying the default setting as the serialised string when a null object is assigned, allowing for the prevention of loading of complex objects until it's sure the default is needed.
@@ -81,7 +81,24 @@ public class CustomTypeSerializer implements TypeSerializer<CustomType> {
 ```
 
 # Reading data
-TODO  
+After defining a data model, it is easy to collect information from any file following the format of that model. The model is returned wrapped in a `Exceptional<T>`, so you can obtain information about any possible exceptions safely. See [Exceptional](https://github.com/GuusLieben/Selene/wiki/Exceptional) for details about how this is used.
+```java
+ConfigurateManager cm = Selene.getInstance(ConfigurateManager.class);
+Path cf = cm.getConfigFile(super.getExtension(DemoExtension.class));
+Exceptional<SampleExtensionConfig> esec = cm.getFileContent(cf, SampleExtensionConfig.class);
+esec.ifPresent(sampleExtensionConfig -> {
+    ...
+}).ifAbsent(() -> {
+    ...
+}).ifErrorPresent(error -> {
+    ...
+});```
 
 # Writing data
-TODO  
+Writing data, like reading data, is easy to do once a data model has been defined. When writing to a file with a given model, the entire file will be updated to follow that model's format, so ensure you use the same format when reading it again later.
+```java
+SampleExtensionConfig sec = ...
+ConfigurateManager cm = Selene.getInstance(ConfigurateManager.class);
+Path cf = cm.getConfigFile(super.getExtension(DemoExtension.class));
+cm.writeFileContent(cf, sec);
+```
