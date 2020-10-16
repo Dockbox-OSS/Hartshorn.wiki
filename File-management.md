@@ -92,7 +92,8 @@ esec.ifPresent(sampleExtensionConfig -> {
     ...
 }).ifErrorPresent(error -> {
     ...
-});```
+});
+```
 
 # Writing data
 Writing data, like reading data, is easy to do once a data model has been defined. When writing to a file with a given model, the entire file will be updated to follow that model's format, so ensure you use the same format when reading it again later.
