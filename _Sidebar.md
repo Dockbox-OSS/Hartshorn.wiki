@@ -2,9 +2,7 @@
   - *[About](https://github.com/GuusLieben/DarwinServer/wiki)
   - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
   - ## File management
-    - *[Data files](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
-    - *[Bulk data files](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
-    - *[Configuration files](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
+    - *[File data models](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
   - ## Future APIs
     - *[Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
     - *[Chest UI](https://github.com/GuusLieben/DarwinServer/wiki/Chest-UI)
