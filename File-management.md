@@ -79,6 +79,10 @@ public class CustomTypeSerializer implements TypeSerializer<CustomType> {
     }
 }
 ```
+Serialisers have to be registered using the method seen in the code below. This only has to be done once, and will affect the global Configurate instance used by all Configurate usages contained within Selene.
+```java
+TypeSerializers.getDefaultSerializers().registerType(TypeToken.of(CustomType.class), new CustomTypeSerializer());
+```
 
 # Reading data
 After defining a data model, it is easy to collect information from any file following the format of that model. The model is returned wrapped in a `Exceptional<T>`, so you can obtain information about any possible exceptions safely. See [Exceptional](https://github.com/GuusLieben/Selene/wiki/Exceptional) for details about how this is used.
