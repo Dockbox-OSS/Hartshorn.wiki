@@ -1,8 +1,7 @@
 # Selene
   - *[About](https://github.com/GuusLieben/DarwinServer/wiki)
   - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
-  - ## File management
-    - *[File data models](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
+  - [File management](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
   - ## Future APIs
     - *[Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
     - *[Chest UI](https://github.com/GuusLieben/DarwinServer/wiki/Chest-UI)
