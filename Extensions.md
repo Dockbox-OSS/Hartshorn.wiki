@@ -1,7 +1,4 @@
-Selene is designed as a framework providing developers the ability to easily extend on functionality provided by the framework. To allow easy integration with Selene, you can write extensions in two different ways; _integrated_ and _external_.
-Both get access to the same functionality, but carry minor differences in the way they are developed.
-
-_Note_: External extensions are currently not supported on Sponge, due to limitations in the available classloaders.
+Selene is designed as a framework providing developers the ability to easily extend on functionality provided by the framework. To allow easy integration with Selene, you can write extensions.
 
 ## Creating extensions
 Selene makes use of annotations to register extensions. To create an extension you can simple annotate it using the `@Extension` annotation. This annotation requires several parameters so Selene can register your extension.
@@ -38,11 +35,11 @@ These extensions usually provide commands for integration with specific parts of
 ### Platform integration 
 _This approach is not recommended and should only be used when you're 100% sure an extension will not be cross-platform_.  
 Because these extensions are developed separately, and are therefore not isolated from implementation specific code, it is possible to use platform code. When using this approach make sure not to design your extension as a plugin for the platform used.  
-Selene registers itself as a plugin for the platform being used, and will provide a singleton instance of this plugin which can be used when a plugin instance is required. The example below illustrates how this can be done for Sponge. 
-Here the extension is registered and loaded by Selene, but registers additional listeners for Sponge events. Rather than providing itself, it provides `Server.getServer()` as the plugin instance.
+Selene registers itself as a plugin for the platform being used, and will provide a singleton instance of this plugin which can be used when a plugin instance is required. Platform extensions should be added to the appropriate platform plugins project for Selene, usually this is `[platform]-plugins`.  
+The example below illustrates how this can be done for Sponge. Here the extension is registered and loaded by Selene, but registers additional listeners for Sponge events. Rather than providing itself, it provides `Server.getServer()` as the plugin instance.
 ```java
-@Extension(id = "external", name = "External Extension", description = "Sample extension", authors = {"GuusLieben"})
-public class ExternalExtension {
+@Extension(id = "platform", name = "Platform Extension", description = "Sample extension", authors = {"GuusLieben"})
+public class PlatformExtension {
     
     @Listener
     public void onServerStarted(ServerEvent.Started event) {
