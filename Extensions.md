@@ -35,7 +35,7 @@ These extensions usually provide commands for integration with specific parts of
 ### Platform integration 
 _This approach is not recommended and should only be used when you're 100% sure an extension will not be cross-platform_.  
 Because these extensions are developed separately, and are therefore not isolated from implementation specific code, it is possible to use platform code. When using this approach make sure not to design your extension as a plugin for the platform used.  
-Selene registers itself as a plugin for the platform being used, and will provide a singleton instance of this plugin which can be used when a plugin instance is required. Platform extensions should be added to the appropriate platform plugins project for Selene, usually this is `[platform]-plugins`.  
+Selene registers itself as a plugin for the platform being used, and will provide a singleton instance of this plugin which can be used when a plugin instance is required. Platform extensions should be added to the appropriate platform plugins project for Selene, usually this is `[platform]-extensions`.  
 The example below illustrates how this can be done for Sponge. Here the extension is registered and loaded by Selene, but registers additional listeners for Sponge events. Rather than providing itself, it provides `Server.getServer()` as the plugin instance.
 ```java
 @Extension(id = "platform", name = "Platform Extension", description = "Sample extension", authors = {"GuusLieben"})
