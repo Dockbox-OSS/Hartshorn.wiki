@@ -28,11 +28,15 @@ For example, the default integrated extension in Selene (which provides language
 )
 ```
 
-## Integrated extensions
+## Automated functionality
+To allow extensions to be easily usable without producing boilerplate code, all extensions are automatically registered as event listeners and scanned for command methods. Command methods include both in-game commands and Discord commands.  
+Additionally, any classes in the same package (or child packages of) the extension will be registered as event listeners.
+
+# Integrated extensions
 Integrated extensions come packaged with any implementation of Selene. These extensions include functionality which provides default behavior for Selene. They are developed in the [extensions](https://github.com/GuusLieben/Selene/tree/master/extensions/src/main/java/org/dockbox/selene/integrated) project inside Selene, where they are isolated from any implementation specific code.  
 These extensions usually provide commands for integration with specific parts of the framework, such as the I18N & I10N API.
 
-### Platform integration 
+# Platform extensions
 _This approach is not recommended and should only be used when you're 100% sure an extension will not be cross-platform_.  
 Because these extensions are developed separately, and are therefore not isolated from implementation specific code, it is possible to use platform code. When using this approach make sure not to design your extension as a plugin for the platform used.  
 Selene registers itself as a plugin for the platform being used, and will provide a singleton instance of this plugin which can be used when a plugin instance is required. Platform extensions should be added to the appropriate platform plugins project for Selene, usually this is `[platform]-extensions`.  
@@ -49,7 +53,3 @@ public class PlatformExtension {
 }
 
 ```
-
-## Automated functionality
-To allow extensions to be easily usable without producing boilerplate code, all extensions are automatically registered as event listeners and scanned for command methods. Command methods include both in-game commands and Discord commands.  
-Additionally, any classes in the same package (or child packages of) the extension will be registered as event listeners.
