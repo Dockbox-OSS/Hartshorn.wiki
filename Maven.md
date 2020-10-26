@@ -1,0 +1,9 @@
+- Multi module project setup
+- Dependency shading
+  - Relocation of Jackson and Apache Commons
+  - Exclusion of expected externals
+- Kotlin/Java project roots
+- Distributed build targeting
+  - Date/hash based build versioning
+- Aggregated JavaDocs / Dokka documentation
+- JUnit Jupiter / Mockito test environment
