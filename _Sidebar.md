@@ -1,5 +1,6 @@
 # Selene
   - *[About](https://github.com/GuusLieben/DarwinServer/wiki)
+  - *[Maven](https://github.com/GuusLieben/DarwinServer/wiki/Maven)
   - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
   - ## Future APIs
     - *[Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
