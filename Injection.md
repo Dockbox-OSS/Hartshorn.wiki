@@ -1,0 +1,5 @@
+- Global injection
+- Extension injection stages
+- InjectableType
+- getInstance injector
+- InjectorProperty stages
