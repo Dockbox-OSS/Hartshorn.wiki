@@ -17,6 +17,11 @@ Selene uses a combination of several instance and binding based injector modules
 | Extension _(specific to a extension **class**)_                	| Logger<br>@Extension<br>ExtensionContext<br>instance (late)                        	|
 | Platform _(specific to, and provided by, a specific platform)_ 	| Differs per platform, available bindings are visible in startup information dump   	|
 
+It is also possible to define custom class bindings using `Selene#bindUtility`.
+```java
+Selene.bindUtility(ICustomThing.class, CustomThing.class);
+```
+
 ## Global bindings
 Global bindings provide utilities, services, and buses which are internally defined within Selene. These instances can be obtained easily using `Selene.getInstance(UtilityClass.class)`, `UtilityClass` being the utility, service, or bus you wish to use.
 
