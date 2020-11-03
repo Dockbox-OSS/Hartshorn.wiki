@@ -5,13 +5,17 @@ Selene allows for easy dependency injection based on Google's [Guice](https://gi
 - When obtaining a platform defined binding
 
 ## Available bindings
-Selene uses a combination of several instance and binding based injector modules. These modules are:
-
-| Inject Module 	| Available Bindings                                                                                                                                                                                                                                                                                                                                                                                	|
-|---------------	|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| Selene Common 	| **Exceptions**<br>ExceptionHelper<br><br>**Extensions**<br>ExtensionManager<br>IntegratedExtension<br><br>**Utilities**<br>DiscordUtils<br>ConstructionUtils<br>ThreadUtils<br><br>**Buses**<br>CommandBus<br>EventBus<br><br>**Services**<br>PlayerStorageService<br>WorldStorageService<br>BroadcastService<br>ResourceService<br><br>**Other**<br>ConfigurateManager<br>GlobalConfig<br>Logger 	|
-| Extension     	| Logger<br>@Extension<br>ExtensionContext<br>instance (late)                                                                                                                                                                                                                                                                                                                                       	|
-| Platform      	| Differs per platform                                                                                                                                                                                                                                                                                                                                                                              	|
+Selene uses a combination of several instance and binding based injector modules. These modules are displayed in the table below.
+| Inject Module                                                  	| Available Bindings                                                                 	|
+|----------------------------------------------------------------	|------------------------------------------------------------------------------------	|
+| Selene Logging                                                 	| ExceptionHelper<br>Logger                                                          	|
+| Selene Extensions                                              	| ExtensionManager<br>IntegratedExtension                                            	|
+| Selene Utilities                                               	| DiscordUtils<br>ConstructionUtils<br>ThreadUtils                                   	|
+| Selene Buses                                                   	| CommandBus<br>EventBus                                                             	|
+| Selene Services                                                	| PlayerStorageService<br>WorldStorageService<br>BroadcastService<br>ResourceService 	|
+| Selene Configs                                                 	| ConfigurateManager<br>GlobalConfig                                                 	|
+| Extension _(specific to a extension **class**)_                	| Logger<br>@Extension<br>ExtensionContext<br>instance (late)                        	|
+| Platform _(specific to, and provided by, a specific platform)_ 	| Differs per platform, available bindings are visible in startup information dump   	|
 
 ## Global bindings
 Global bindings provide utilities, services, and buses which are internally defined within Selene. These instances can be obtained easily using `Selene.getInstance(UtilityClass.class)`, `UtilityClass` being the utility, service, or bus you wish to use.
