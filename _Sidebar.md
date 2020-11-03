@@ -1,4 +1,5 @@
 # Selene
+`Topics marked with a * are not yet (completely) documented`
   - *[About](https://github.com/GuusLieben/DarwinServer/wiki)
   - *[Maven](https://github.com/GuusLieben/DarwinServer/wiki/Maven)
   - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
