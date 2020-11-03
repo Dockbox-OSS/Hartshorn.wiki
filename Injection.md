@@ -6,23 +6,10 @@ Selene allows for easy dependency injection based on Google's [Guice](https://gi
 
 ## Available bindings
 Selene uses a combination of several instance and binding based injector modules. These modules are:
-| Selene Inject        | Extension Inject          | Platform Inject      |
-|----------------------|---------------------------|----------------------|
-| ExceptionHelper      | Logger (Extension)        | Differs per platform |
-| ExtensionManager     | Extension instance (late) |                      |
-| IntegratedExtension  | @Extension (header)       |                      |
-| DiscordUtils         | ExtensionContext          |                      |
-| ConstructionUtils    |                           |                      |
-| ThreadUtils          |                           |                      |
-| CommandBus           |                           |                      |
-| ConfigurateManager   |                           |                      |
-| PlayerStorageService |                           |                      |
-| WorldStorageService  |                           |                      |
-| BroadcastService     |                           |                      |
-| EventBus             |                           |                      |
-| GlobalConfig         |                           |                      |
-| ResourceService      |                           |                      |
-| Logger (Global)      |                           |                      |
+| Selene Inject    | ExceptionHelper      | ExtensionManager          | IntegratedExtension | DiscordUtils     | ConstructionUtils | ThreadUtils | CommandBus | ConfigurateManager | PlayerStorageService | WorldStorageService | BroadcastService | EventBus | GlobalConfig | ResourceService | Logger (Global) |
+|:------------------|:----------------------|:---------------------------|:---------------------|:------------------|:-------------------|:-------------|:------------|:--------------------|:----------------------|:---------------------|:------------------|:----------|:--------------|:-----------------|:-----------------|
+| Extension Inject | Logger (Extension)   | Extension instance (late) | @Extension (header) | ExtensionContext |                   |             |            |                    |                      |                     |                  |          |              |                 |                 |
+| Platform Inject  | Differs per platform |                           |                     |                  |                   |             |            |                    |                      |                     |                  |          |              |                 |                 |
 
 ## Global bindings
 Global bindings provide utilities, services, and buses which are internally defined within Selene. These instances can be obtained easily using `Selene.getInstance(UtilityClass.class)`, `UtilityClass` being the utility, service, or bus you wish to use.
