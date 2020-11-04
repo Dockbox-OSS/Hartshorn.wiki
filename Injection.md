@@ -65,4 +65,4 @@ Platform bindings allow for additional bindings which can be used by platform sp
 
 ## Additional properties
 Sometimes it's useful to pass properties into a instance early on, however not all implementations may need or respect these properties. To allow this either way, it is possible for implementations to have `InjectorProperty<T>` members which hold a key and value of type `T`. If these are present the properties can be injected into fields or constructor parameters as usual.  
-Additionally, it is possible for a implementation to implement `InjectableType`, adding the `injectProperties(InjectorProperty<T>...)` method. This method allows for after-early injection (comparable to a `enabling` method).
+Additionally, it is possible for a implementation to implement `InjectableType`, adding the `stateEnabling(InjectorProperty<T>...)` method. This method allows for after-early injection. It also adds the `canEnable` method, which returns either true or false. This method should commonly be used as verification that a type is ready to enable. A type can for example still be busy constructing asynchronously, making it so it cannot enable yet.
