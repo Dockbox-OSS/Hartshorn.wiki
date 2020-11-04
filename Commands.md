@@ -89,6 +89,11 @@ public void commandRequiringCustomPermission(CommandSource src) {
 
 # Cooldown
 
+# Argument converters
+## Argument suggestions
+
+## Type converters
+
 CommandBus usage
 - @Command annotation
     - For types (parent) and methods (sub)
