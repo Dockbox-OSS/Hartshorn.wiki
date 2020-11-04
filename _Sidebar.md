@@ -10,7 +10,7 @@
     - *[Items](https://github.com/GuusLieben/DarwinServer/wiki/Items)
   - ## Utilities
     - [File management](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
-    - *[Commands](https://github.com/GuusLieben/DarwinServer/wiki/Commands)
+    - [Commands](https://github.com/GuusLieben/DarwinServer/wiki/Commands)
     - *[Events](https://github.com/GuusLieben/DarwinServer/wiki/Events)
     - *[Discord Integration](https://github.com/GuusLieben/DarwinServer/wiki/Discord)
     - *[Text](https://github.com/GuusLieben/DarwinServer/wiki/Text)
