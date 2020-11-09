@@ -16,6 +16,7 @@
     - *[Text](https://github.com/GuusLieben/DarwinServer/wiki/Text)
   - ## Objects
     - [Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
+    - *[Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
     - *[Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - *[Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
   - ## Other
