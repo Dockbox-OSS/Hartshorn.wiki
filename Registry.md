@@ -70,10 +70,10 @@ That being said, none of this so far has been particularly profound and that's b
 
 ### Registry Usage - 2 Dimensional Data
 
-Multidimensional data - such as the variants of many different blocks - can be stored in a Registry by nesting Registries, which is where the `RegistryColumn<V>` truly shines. Building on the previous example, Let's start by creating another `enum` for the block identifiers, although you could just reuse the previous enum if you wanted.
+Multidimensional data - such as the variants of many different blocks - can be stored in a Registry by nesting Registries within each other, which is where the `RegistryColumn<V>` truly shines. Building on the previous example, Let's start by creating another `enum` for the block identifiers.
 
 ```java
-enum BlockIdentifier implements RegistryIdentifier<BlockIdentifier> {
+public enum BlockIdentifier implements RegistryIdentifier<BlockIdentifier> {
 
    COBBLESTONE, SANDSTONE
 }
