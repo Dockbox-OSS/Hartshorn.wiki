@@ -8,7 +8,6 @@ Each column within a Registry is stored against a `RegistryIdentifier`. You can 
 
 ```java
 public enum ExampleIdentifier implements RegistryIdentifier<ExampleIdentifier> {
-   
    ExampleKey1, ExampleKey2
    //...            
 }
@@ -22,7 +21,6 @@ An example of where you may use a Registry, is to store the variants for a block
 
 ```java
 public enum VariantIdentifier implements RegistryIdentifier<VariantIdentifier> {
-
    FULLBLOCK, STAIR, SLAB, WALL   
 }
 ```
@@ -74,7 +72,6 @@ Multidimensional data - such as the variants of many different blocks - can be s
 
 ```java
 public enum BlockIdentifier implements RegistryIdentifier<BlockIdentifier> {
-
    COBBLESTONE, SANDSTONE
 }
 ```
