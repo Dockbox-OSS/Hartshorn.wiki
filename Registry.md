@@ -90,7 +90,7 @@ blockVariants.addColumn(BlockIdentifier.COBBLESTONE, cobblestoneVariants)
                 .addColumn(VariantIdentifier.SLAB, "Sandstone Slab"));
 ```
 
-Accessing information can be done using #getMatchingColumns in conjunction with `RegistryColumn<V>`'s #mapToSingleList. Using #mapToSingleList prevents you from ending up with Lists inside of Lists, instead, the resulting collection of that method is merged into a single `RegistryColumn<V>`. Some useful methods are demonstrated below:
+Accessing information can be done using #getMatchingColumns in conjunction with `RegistryColumn<V>`'s #mapToSingleList. Using #mapToSingleList prevents you from ending up with Lists inside of Lists, instead, the resulting collection of that method is merged into a single `RegistryColumn<V>`. Some useful examples are demonstrated below:
 
 Get all the cobblestone fullblocks in the Registry.
 ```java
@@ -113,7 +113,13 @@ List<String> fullblocks = blockVariants
    .mapToSingleList(r -> r.getMatchingColumns(VariantIdentifier.FULLBLOCK));
 ```
 
-When adding data to a column, especially in a 2 Dimensional Registry you must remember you are dealing with columns of values. This means, even though we've thus far only ever added one variant Registry to each `BlockIdentifier` in the previous Registry, there is the potential for more to be added, which is something we need to take into consideration. Fortunately, `RegistryColumn<V>` adds some methods to simplify the process. Let's say we want to add a `VariantIdentifier.WALL` column to the previous Registry, there are several ways this can be achieved:
+When adding data to a Registry - especially in a 2 Dimensional Registry - you must remember you are dealing with columns of values. Even though we've only ever added one Registry to each `BlockIdentifier` in the previous Registry, there is the potential for more to be added, which is something we need to take into consideration. What this means is that the result of:
+
+```java
+blockVariants.getMatchingColumns(BlockIdentifier.COBBLESTONE);
+```
+
+Is in fact a `RegistryColumn<V>`, which only contains the Registry for cobblestone's block variants. As a result, you cannot directly call the nested Registry's methods. Fortunately, `RegistryColumn<V>` adds several methods that enable you to safely and easily access these nested Registries. Let's say we want to add a `VariantIdentifier.WALL` column to the previous Registry; there are several ways this can be achieved depending on what your particular situation.
 
 If you know that you want to add it to the first item in the `BlockIdentifier.COBBLESTONE` column.
 ```java
@@ -129,7 +135,7 @@ blockVariants.getMatchingColumns(BlockIdentifier.COBBLESTONE)
    .ifPresent(r -> r.addData(VariantIdentifier.WALL, "Mossy Cobblestone Wall"));
 ```
 
-If you know that the column is present, want to add the same value to multiple columns or don't care about adding the value if the column doesn't exist.
+If you know that it is present in the column, or want to add the same value to multiple columns, or don't care about adding the value if the column doesn't exist.
 ```java
 blockVariants.getMatchingColumns(BlockIdentifier.COBBLESTONE)
    .forEach(r -> r.addData(VariantIdentifier.WALL, "Another Cobblestone Wall"));
