@@ -4,28 +4,28 @@ A `Registry<V>` stores information in columns, which consist of a key (`Registry
 
 ### Registry Identifiers
 
-Each column within a Registry is stored against a `RegistryIdentifier`. You can define your own Registry keys by extending the `RegistryIdentifier<T>` interface. It is important to mention that you will need to also implement the `Serializable` interface for your class if it doesn't already. This being said, you can create your own `RegistryIdentifier` simply as follows:
+Each column within a Registry is stored against a `RegistryIdentifier`. You can define your own Registry keys by extending the `RegistryIdentifier` interface. You can create your own `RegistryIdentifier` simply as follows:
 
 ```java
-public enum ExampleIdentifier implements RegistryIdentifier<ExampleIdentifier> {
+public enum ExampleIdentifier implements RegistryIdentifier {
    ExampleKey1, ExampleKey2
    //...            
 }
 ```
 
-You can use anything that implements the `RegistryIdentifier<T>` interface as a key for a registry, however, an `enum` has the benefit of already implementing the `Serializable` interface and so will be used in these examples.
+You can use anything that implements the `RegistryIdentifier` interface as a key for a registry.
 
 ### Registry Usage - 1 Dimensional Data
 
-An example of where you may use a Registry, is to store the variants for a block of Cobblestone in Minecraft. First, we'll need to create an `enum` for the different variants.
+An example of where you may use a Registry is to store the variants for a block of Cobblestone in Minecraft. First, we'll need to create an `enum` for the different variants.
 
 ```java
-public enum VariantIdentifier implements RegistryIdentifier<VariantIdentifier> {
+public enum VariantIdentifier implements RegistryIdentifier {
    FULLBLOCK, STAIR, SLAB, WALL   
 }
 ```
 
-From there, we need to create a Registry. For this example, we'll be using a `String` to represent the different blocks, however, any type can be used as long as it implements the `Serializable` interface.
+From there, we need to create a Registry. For this example, we'll be using a `String` to represent the different blocks, however, any type can be used.
 
 You can add information to a Registry using primarily #addColumn and #addData. There is an important difference between the two methods, #addData will add the data to an existing column or create one if it doesn't exist, whereas #addColumn will replace an existing column if it has the same `RegistryIdentifier`. Both methods, though, can take in as many values as you want the column to contain and returns the instance of the Registry so that it can be easily chained.
 
@@ -71,7 +71,7 @@ That being said, none of this so far has been particularly profound and that's b
 Multidimensional data - such as the variants of many different blocks - can be stored in a Registry by nesting Registries within each other, which is where the `RegistryColumn<V>` truly shines. Building on the previous example, Let's start by creating another `enum` for the block identifiers.
 
 ```java
-public enum BlockIdentifier implements RegistryIdentifier<BlockIdentifier> {
+public enum BlockIdentifier implements RegistryIdentifier {
    COBBLESTONE, SANDSTONE
 }
 ```
