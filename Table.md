@@ -34,7 +34,7 @@ A `TableRow` represents a row inside a table, but is not bound to a specific `Ta
 ```java
 TableRow playerOne = new TableRow();
 playerOne.addValue(Identifiers.NAME, "PlayerOne");
-playerOne.addValue(Identifiers.UNIQUE_ID, ...);
+playerOne.addValue(Identifiers.UNIQUE_ID, UUID.of(...));
 ```
 Once the row contains the correct columns, it can be added to any table with the same columns.
 ```java
@@ -42,11 +42,35 @@ players.addRow(playerOne);
 ```
 
 ### Adding Data: Ordered Parameters
-
+As columns are ordered inside a `Table`, it is also possible to dynamically create a `TableRow` using ordered values. `#addRow` accepts varargs objects and can attempt to construct a `TableRow` using these values. In our 'players' table we first provided the identifier `NAME` and then the identifier `UNIQUE_ID`.
+```java
+players.addRow("PlayerTwo", UUID.of(...));
+```
+As long as the parameters are of the correct data types, a row is automatically created and inserted into the table.
 
 ### Adding Data: Custom Objects
-#### Fields
-#### Annotations
+As rows often represent information which can be represented by a object, it is also possible to provide a custom object. The table then uses the fields inside that type to generate a `TableRow`. Columns are obtained using their identifier, for example `NAME` has a identifier `"name"`.
+```java
+public class User {
+    private String name;
+    private UUID uniqueId;
+    //...
+}
+```
+In this case our user can be added as follows.
+```java
+players.addRow(new User("playerThree", UUID.of(...));
+```
+However, what if we can't change the field names of `User` and it stores the `name` as `playerName`. In that case we can annotate the field using `@Identifier`.
+```java
+public class User {
+    @Identifier("name")
+    private String playerName;
+    private UUID uniqueId;
+    //...
+}
+```
+In this case the column will be looked up using the provided identifier, instead of the field name.
 
 ### Advanced Actions
 - Join
