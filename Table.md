@@ -72,7 +72,20 @@ public class User {
 ```
 In this case the column will be looked up using the provided identifier, instead of the field name.
 
-### Advanced Actions
-- Join
-- Where
-- Select
+### Advanced Actions: Join
+Often table data is normalized, making it hard to quickly combine related data. `Table` makes this easy using `#join`. To join two tables together we'll need to decide which column we use to look for matches. In our moderation tables this would be `UNIQUE_ID`. Additionally we'll want to decide two more things: which data to prioritize if both tables hold the same columns (e.g. `NAME`), and whether or not we want to populate empty rows with `null` if no matches are found.
+```java
+Table actionsWithPlayerInformation = players.join(actions, Identifiers.UNIQUE_ID, Merge.PREFER_ORIGINAL, true);
+```
+
+### Advanced Actions: Where
+Now that we have combined the moderation actions with the player name, you may want to filter out results for a specific user. This can be done using `#where`. The method takes a column identifier, and a value the entry has to match to be returned. This value has to be of the same type as the `ColumnIdentifier` data type. If we wish to get all moderation actions performed on user 'PlayerOne' we can use the following.
+```java
+Table playerOneActions = actionsWithPlayerInformation.where(Identifiers.NAME, "PlayerOne");
+```
+
+### Advanced Actions: Select
+As we already knew the name of the player, and we were only looking for the moderation actions performed on the player, we now want to select only the moderation actions and the reason they were performed from our `Table`. This way we only keep relevant information in our extension, and remaining data can be disposed of. This can be done using `#select`, taking the identifiers for each column we want to keep.
+```java
+Table playerOneActionReasons = playerOneActions.select(Identifiers.MODERATION_TYPE, Identifiers.REASON);
+```
