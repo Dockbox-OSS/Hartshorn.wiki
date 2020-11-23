@@ -24,12 +24,31 @@ From there, we need to create a Table. We'll use the newly created column identi
 Table players = new Table(Identifiers.NAME, Identifiers.UNIQUE_ID);
 Table actions = new Table(Identifiers.UNIQUE_ID, Identifiers.MODERATION_TYPE, Identifiers.REASON);
 ```
+Before using our tables, we'll first need to populate them with data. You can add data to a Table using `#addRow`. This method has three ways of inserting data:
+- Using a pre-made `TableRow`
+- Using ordered parameters
+- Using custom objects
 
-TODO
-- Adding using:
-  - pre-made TableRow
-  - Ordered parameters
-  - Custom type fields and annotations
+### Adding Data: TableRow
+A `TableRow` represents a row inside a table, but is not bound to a specific `Table` instance. However, a `TableRow` can only be added to a `Table` if it contains the same columnds as the table. To add a value to a row, you use `#addValue`.
+```java
+TableRow playerOne = new TableRow();
+playerOne.addValue(Identifiers.NAME, "PlayerOne");
+playerOne.addValue(Identifiers.UNIQUE_ID, ...);
+```
+Once the row contains the correct columns, it can be added to any table with the same columns.
+```java
+players.addRow(playerOne);
+```
+
+### Adding Data: Ordered Parameters
+
+
+### Adding Data: Custom Objects
+#### Fields
+#### Annotations
+
+### Advanced Actions
 - Join
 - Where
 - Select
