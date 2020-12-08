@@ -18,7 +18,7 @@
     - [Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
     - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
     - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
-    - [Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
+    - *[Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
     - *[Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - *[Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
   - ## Other
