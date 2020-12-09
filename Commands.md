@@ -89,6 +89,9 @@ It can often be useful to provide the user with additional information about ava
 ## Type converters
 As well as allowing for suggestions, it is also possible to convert raw `String` arguments to a given type. This can be done by implementing `ArgumentConverter<T>`'s `convert` method. This method, like `getSuggestions`, accepts the `CommandSource` and the `String` value of the argument. This can then be converted in any way possible, and returned as a `Exceptional` instance.
 
+## Type converter registry
+The Command API uses the `ArgumentConverterRegistry` when collecting type converters. To register custom converters early on instead of using them on the `CommandContext`, you can add it to the registry using `ArgumentConverterRegistry#registerConverter`. The default converters are pre-defined and do not have to be re-added. It is important to note that while multiple keys can be used for the same converter, the keys have the be globally unique. When registering custom types ensure either your key is unique due to the object it converts, or is prefixed by the id of your extension (e.g. `myExtensionUniqueId`).
+
 # CommandContext
 To provide all information required to succesfully handle command execution, all context is passed into the executing method. The context provides information about:
 - The command itself (usage)
