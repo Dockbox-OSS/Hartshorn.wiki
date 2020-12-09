@@ -90,3 +90,25 @@ public void registerListeners(Object listener) {
 //...
 this.registerListeners(new EventListeners());
 ```
+
+### Processing Data
+
+Pipelines provide several different ways of processing data for both collections and individual pieces of data as summarised in the table below:
+
+Method          | Input         | Returns              | Note                    
+----------------|---------------|----------------------|-------------------
+process         |`I`            |`Exceptional<I>`      | The output wrapped in an exceptional.
+processUnsafe   |`I`            |`I`                   | The output returned may be null.
+processAll      |`Collection<I>`|`List<Exceptional<I>>`| Each output wrapped in an exceptional.
+processAllSafe  |`Collection<I>`|`List<I>`             | Null outputs are excluded from the returned list.
+processAllUnsafe|`Collection<I>`|`List<I>`             | All the outputs are returned and may be null.
+
+In the context of the event bus, this means we can either process events individually, or as a collection like so:
+
+```java
+Event helloMessage = new ChatEvent("Hello Pumbas!");
+Event pipelinesAreCoolMessage = new ChatEvent("Don't you think pipelines are cool?");
+
+Exceptional<Event> output = this.eventBus.process(helloMessage);
+List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloMessage, pipelinesAreCoolMessage));
+```
