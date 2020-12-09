@@ -44,7 +44,77 @@ Another important thing to note here is how all the method signatures have `thro
 
 ## Pipeline Usage
 
-The first built-in pipeline is simply `Pipeline<I>`. It cannot have its type changed, so each pipe in the pipeline takes in the same type it outputs. So where might you find a `Pipeline<I>` useful? One such application is an Event Bus. Without going into too much depth into the finer details of designing an event bus, let's consider the following simple listener class, which contains 2 methods that listen to `ChatEvents` from the event bus:
+The first built-in pipeline is simply `Pipeline<I>`. It cannot have its type changed, so each pipe in the pipeline takes in the same type it outputs.
+
+### Pipeline Basics
+
+#### Adding Pipes
+
+There are several different ways that pipes can be added to the pipeline, either individually, as varargs, or as a collection, utilising either lambda expressions or method references. The different ways are demonstrated in the pipeline below:
+
+```java
+private int doubleNumber(int number) {
+    return number * 2;
+}
+    
+private int squareNumber(int number) {
+    return number * number;
+}
+
+//...
+
+int output = new Pipeline<Integer>()
+    .addPipe(InputPipe.of(this::doubleNumber))
+    .addPipe(InputPipe.of(input -> input - 2))
+    .addPipes(Arrays.asList(
+        InputPipe.of(input -> input / 2),
+        InputPipe.of(input -> input + 1)))
+    .addVarargPipes(
+        InputPipe.of(this::squareNumber),
+        InputPipe.of(input -> input - 5))
+    .processUnsafe(4); // 11
+```
+
+#### Processing Data
+
+Pipelines also provide several different ways of processing data for both collections and individual pieces of data which are summarised in the table below. Which one you use depends on your particular situation.
+
+Method          | Input         | Returns              | Note                    
+----------------|---------------|----------------------|-------------------
+process         |`I`            |`Exceptional<I>`      | The output wrapped in an exceptional.
+processUnsafe   |`I`            |`I`                   | The output returned may be null.
+processAll      |`Collection<I>`|`List<Exceptional<I>>`| Each output wrapped in an exceptional.
+processAllSafe  |`Collection<I>`|`List<I>`             | Null outputs are excluded from the returned list.
+processAllUnsafe|`Collection<I>`|`List<I>`             | All the outputs are returned and may be null.
+
+#### Passing Forwards
+
+Let's consider what happens if a pipe throws an exception. In this situation, the thrown exception is automatically captured and passed to the next pipe, however, this also means that the pipe is unable to return an output. In this situation, the pipeline _passes forward_ the previous input. This is particularly significant in the case of something like an event bus where you don't want the pipeline to be reliant on the implementation of a particular listener. By _passing forward_ the previous input, the event can continue to be passed on to subsequent pipes, enabling the continuation of the event bus. 
+
+#### Cancellable Pipes
+
+Pipelines can also be cancelled by utilising the built-in `CancellablePipe<I, O>`. By default, pipelines aren't cancellable and so if you try and add a cancellable pipe, this will cause an `IllegalPipeException`. To enable a pipeline to be cancelled, you must first call `setCancellable(true)`, this enables you to add cancellable pipes which can run `cancelPipeline` to cancel the pipeline. When a pipeline is cancelled, the output up until that point is returned, as illustrated below:
+
+```java
+AbstractPipeline<Integer, Integer> pipeline = new Pipeline<Integer>()
+    .setCancellable(true)
+    .addPipe(InputPipe.of(input -> input * 2))
+    .addPipe(CancellablePipe.of((cancelPipeline, input, throwable) -> {
+        if (5 > input) cancelPipeline.run();
+        return input;
+    }))
+    .addPipe(InputPipe.of(input -> input * input));
+
+// Pipeline isn't cancelled - output = 36
+int output = pipeline.processUnsafe(3); 
+
+// Pipeline is cancelled - output = 4
+output = pipeline.processUnsafe(2);
+```
+
+### Pipeline Example
+
+One example of where a pipeline may be useful is in an event bus. By utilising a pipeline for the event bus, this provides an easy way to process events as the pipeline handles distributing the event to each listener along with catching any exceptions that may be thrown by listeners. Without getting too much into the finer details, let's see how an event bus may be implemented using a `Pipeline<I>`.
 
 ```java
 public class EventListeners {
@@ -74,7 +144,7 @@ public class EventListeners {
 }
 ```
 
-This class has 2 event listeners, one which responds to "Hello" and the other that modifies the event's message if it contains "pipelines are cool". This can be very easily registered to the event bus by utilising the `ListenerPipe` we defined previously.
+This class has 2 event listeners, one which responds to "Hello" and the other that modifies the event's message if it contains "pipelines are cool". These can then be very easily registered to the event bus by utilising the `ListenerPipe` we defined previously.
 
 ```java
 private Pipeline<Event> eventBus = new Pipeline<>();
@@ -88,22 +158,11 @@ public void registerListeners(Object listener) {
 }
 
 //...
+
 this.registerListeners(new EventListeners());
 ```
 
-### Processing Data
-
-Pipelines provide several different ways of processing data for both collections and individual pieces of data as summarised in the table below:
-
-Method          | Input         | Returns              | Note                    
-----------------|---------------|----------------------|-------------------
-process         |`I`            |`Exceptional<I>`      | The output wrapped in an exceptional.
-processUnsafe   |`I`            |`I`                   | The output returned may be null.
-processAll      |`Collection<I>`|`List<Exceptional<I>>`| Each output wrapped in an exceptional.
-processAllSafe  |`Collection<I>`|`List<I>`             | Null outputs are excluded from the returned list.
-processAllUnsafe|`Collection<I>`|`List<I>`             | All the outputs are returned and may be null.
-
-In the context of the event bus, this means we can either process events individually, or as a collection like so:
+From there, we can either process events individuals or as a collection.
 
 ```java
 Event helloMessage = new ChatEvent("Hello Pumbas!");
@@ -112,9 +171,3 @@ Event pipelinesAreCoolMessage = new ChatEvent("Don't you think pipelines are coo
 Exceptional<Event> output = this.eventBus.process(helloMessage);
 List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloMessage, pipelinesAreCoolMessage)); 
 ```
-
-### Passing Forwards
-
-Let's consider what happens if a pipe throws an exception. In this situation, the thrown exception is captured and passed to the next pipe, however, this means that no output is returned. In this situation, the pipeline attempts to _pass forward_ the previous input. This is particularly significant in the case of the event bus where you don't want the pipeline to be reliant on the implementation of the listeners. By _passing forward_ the previous input, the event can be continued to be passed on to subsequent pipes, enabling the continuation of the event bus. 
-
-### Cancellable Pipes
