@@ -18,7 +18,7 @@ Complex pipes, on the other hand, can take advantage of public methods within th
 
 You can very easily create custom pipes by either extending `StandardPipe<I, O>` or `ComplexPipe<I, O>` and implementing their respective `Apply` methods, which should be used to call an abstract method with the parameters you desire. The apply method that you override is responsible for converting the input (A simple `Exceptional<I>` for standard pipes) into the input parameters you wish. You can also override their default implementations of `getType` if you need to know the specific class of the pipe, even when creating pipes through lambda expressions. It's also important to add a static of method to each pipe you with to use lambda expressions with as the pipeline cannot differentiate between the different pipes.
 
-As an example, let's see how you would create a `ListenerPipe` that takes in an input but doesn't return anything, with the input being automatically returned by the pipe interface:
+As an example, let's see how you would create a `ListenerPipe` that takes in an input but doesn't return anything, with the input being automatically returned by the pipe interface. The first thing to consider is which type of pipe should be extended? As this is at its core, once again another way of displaying the information of the pipeline to the user it should extend `StandardPipe<I, O>`.
 
 ```java
 @FunctionalInterface
@@ -39,3 +39,39 @@ public interface ListenerPipe<I> extends StandardPipe<I, I> {
     }
 }
 ```
+
+Another important thing to note here is how all the method signatures have `throws Exception`. This means you can avoid having to catch any exceptions thrown in your pipe as this is handled by the pipeline. Any exception thrown by a pipe will be caught and passed to the next pipe in the pipeline.
+
+## Pipeline Usage
+
+The first built-in pipeline is simply `Pipeline<I>`. It cannot have its type changed, so each pipe in the pipeline takes in the same type it outputs. So where might you find a `Pipeline<I>` useful? One such application is an Event Bus. Let's consider the following simple listener class, which contains methods that listen to `ChatEvents` from the event bus:
+
+```java
+public class EventListeners {
+
+    @Listener
+    public void helloEventListener(Event event) {
+        if (!(event instanceof ChatEvent)) return;
+
+        ChatEvent chatEvent = (ChatEvent)event;
+        if (chatEvent.getMessage().contains("Hello")) {
+            // Say hi back.
+            System.out.println("Hey there!");
+        }
+    }
+
+    @Listener
+    public void pipelinesAreCoolListener(Event event) {
+        if (!(event instanceof ChatEvent)) return;
+
+        ChatEvent chatEvent = (ChatEvent)event;
+        chatEvent.setMessage(
+            chatEvent.getMessage()
+                // Spice up the message.
+                .replace("pipelines are cool", "~~~ Pipelines Are Cool ~~~")
+        );
+    }
+}
+```
+
+This class has 2 event listeners, one which responds to "Hello" and the other that modifies the event's message if it contains "pipelines are cool".
