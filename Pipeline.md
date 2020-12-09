@@ -110,5 +110,11 @@ Event helloMessage = new ChatEvent("Hello Pumbas!");
 Event pipelinesAreCoolMessage = new ChatEvent("Don't you think pipelines are cool?");
 
 Exceptional<Event> output = this.eventBus.process(helloMessage);
-List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloMessage, pipelinesAreCoolMessage));
+List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloMessage, pipelinesAreCoolMessage)); 
 ```
+
+### Passing Forwards
+
+Let's consider what happens if a pipe throws an exception. In this situation, the thrown exception is captured and passed to the next pipe, however, this means that no output is returned. In this situation, the pipeline attempts to _pass forward_ the previous input. This is particularly significant in the case of the event bus where you don't want the pipeline to be reliant on the implementation of the listeners. By _passing forward_ the previous input, the event can be continued to be passed on to subsequent pipes, enabling the continuation of the event bus. 
+
+### Cancellable Pipes
