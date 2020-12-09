@@ -44,7 +44,7 @@ Another important thing to note here is how all the method signatures have `thro
 
 ## Pipeline Usage
 
-The first built-in pipeline is simply `Pipeline<I>`. It cannot have its type changed, so each pipe in the pipeline takes in the same type it outputs. So where might you find a `Pipeline<I>` useful? One such application is an Event Bus. Let's consider the following simple listener class, which contains methods that listen to `ChatEvents` from the event bus:
+The first built-in pipeline is simply `Pipeline<I>`. It cannot have its type changed, so each pipe in the pipeline takes in the same type it outputs. So where might you find a `Pipeline<I>` useful? One such application is an Event Bus. Without going into too much depth into the finer details of designing an event bus, let's consider the following simple listener class, which contains 2 methods that listen to `ChatEvents` from the event bus:
 
 ```java
 public class EventListeners {
@@ -74,4 +74,19 @@ public class EventListeners {
 }
 ```
 
-This class has 2 event listeners, one which responds to "Hello" and the other that modifies the event's message if it contains "pipelines are cool".
+This class has 2 event listeners, one which responds to "Hello" and the other that modifies the event's message if it contains "pipelines are cool". This can be very easily registered to the event bus by utilising the `ListenerPipe` we defined previously.
+
+```java
+private Pipeline<Event> eventBus = new Pipeline<>();
+
+public void registerListeners(Object listener) {
+    Collection<Method> methods = SeleneUtils.getAnnotedMethods(listener.getClass(), Listener.class, l -> true);
+
+    for (Method method : methods) {
+        this.eventBus.addPipe(ListenerPipe.of(input -> method.invoke(listener, input)));
+    }
+}
+
+//...
+this.registerListeners(new EventListeners());
+```
