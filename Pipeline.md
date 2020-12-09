@@ -16,4 +16,26 @@ Complex pipes, on the other hand, can take advantage of public methods within th
 
 ### Custom Pipes
 
-You can very easily create custom pipes by either extending `StandardPipe<I, O>` or `ComplexPipe<I, O>` and implementing their respective `Apply` methods, which should be used to call an abstract method with the information displayed in the  You can also override their default  
+You can very easily create custom pipes by either extending `StandardPipe<I, O>` or `ComplexPipe<I, O>` and implementing their respective `Apply` methods, which should be used to call an abstract method with the parameters you desire. The apply method that you override is responsible for converting the input (A simple `Exceptional<I>` for standard pipes) into the input parameters you wish. You can also override their default implementations of `getType` if you need to know the specific class of the pipe, even when creating pipes through lambda expressions. It's also important to add a static of method to each pipe you with to use lambda expressions with as the pipeline cannot differentiate between the different pipes.
+
+As an example, let's see how you would create a `ListenerPipe` that takes in an input but doesn't return anything, with the input being automatically returned by the pipe interface:
+
+```java
+@FunctionalInterface
+public interface ListenerPipe<I> extends StandardPipe<I, I> {
+
+    void execute(I input) throws Exception;
+
+    @Override
+    default I apply(Exceptional<I> input) throws Exception {
+        this.execute(input.orNull());
+        return input.orNull();
+    }
+
+    // A static method that allows you to create instances of this
+    // pipe through lambda expressions for the pipeline.
+    static <I> ListenerPipe<I> of(ListenerPipe<I> pipe) {
+        return pipe;
+    }
+}
+```
