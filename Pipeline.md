@@ -11,3 +11,9 @@ Pipe#execute(I input, Throwable throwable) -> O
 
 InputPipe#execute(I input) -> O
 ```
+
+Complex pipes, on the other hand, can take advantage of public methods within the pipeline class to enable the formation of complex pipeline behaviour. Currently, the only built-in complex pipe is `CancellablePipe<I, O>`.
+
+### Custom Pipes
+
+You can very easily create custom pipes by either extending `StandardPipe<I, O>` or `ComplexPipe<I, O>` and implementing their respective `Apply` methods, which should be used to call an abstract method with the information displayed in the  You can also override their default  
