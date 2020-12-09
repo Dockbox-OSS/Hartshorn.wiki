@@ -21,7 +21,7 @@ Taking a basic example inspired by #74, we want to bind a command to execute to 
 public static class SampleExtension {
     @Inject
     private Extension extension;
-    public PersistentDataKey<String> TOOL_COMMAND = `StringPersistentDataType.of("Bound Command", this.extension);
+    public PersistentDataKey<String> TOOL_COMMAND = StringPersistentDataType.of("Bound Command", this.extension);
 }
 ```
 Now that our key is defined, we want to set a command to be executed to a given item:
