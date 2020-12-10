@@ -40,7 +40,7 @@ public interface ListenerPipe<I> extends StandardPipe<I, I> {
 }
 ```
 
-Another important thing to note here is how all the method signatures have `throws Exception`. This means you can avoid having to catch any exceptions thrown in your pipe as this is handled by the pipeline. Any exception thrown by a pipe will be caught and passed to the next pipe in the pipeline.
+Another important thing to note here is how all the method signatures have `throws Exception`. This means you can avoid having to catch any exceptions thrown in your pipe as this is handled by the pipeline. Any exception thrown by a pipe will be automatically caught and passed to the next pipe in the pipeline.
 
 ## Pipeline Usage
 
