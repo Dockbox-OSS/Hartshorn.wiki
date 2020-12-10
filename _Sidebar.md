@@ -20,7 +20,7 @@
     - *[Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
   - ## Extensions
     - ### Piping API
-      - *[Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
+      - [Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
     - ### Data Structures
       - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
       - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
