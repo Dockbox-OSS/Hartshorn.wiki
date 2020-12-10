@@ -19,12 +19,12 @@
     - *[Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - *[Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
   - ## Extensions
-    - ### Piping API
+    - **Piping API**
       - [Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
-    - ### Data Structures
+    - **Data Structures**
       - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
       - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
-    - ### Tool Binding
+    - **Tool Binding**
       - *[Tools](https://github.com/GuusLieben/Selene/wiki)
   - ## Other
     - *[I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
