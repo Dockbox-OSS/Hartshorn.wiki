@@ -16,11 +16,16 @@
     - *[Text](https://github.com/GuusLieben/DarwinServer/wiki/Text)
   - ## Objects
     - [Exceptional](https://github.com/GuusLieben/DarwinServer/wiki/Exceptional)
-    - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
-    - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
-    - *[Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
     - *[Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
     - *[Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
+  - ## Extensions
+    - ### Piping API
+      - *[Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
+    - ### Data Structures
+      - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
+      - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
+    - ### Tool Binding
+      - *[Tools](https://github.com/GuusLieben/Selene/wiki)
   - ## Other
     - *[I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
     - *[Server Referencing](https://github.com/GuusLieben/DarwinServer/wiki/Server-Functions)
