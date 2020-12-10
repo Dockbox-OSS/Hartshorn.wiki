@@ -12,7 +12,7 @@ Pipe#execute(I input, Throwable throwable) -> O
 InputPipe#execute(I input) -> O
 ```
 
-Complex pipes, on the other hand, can take advantage of public methods within the pipeline class to enable the formation of complex pipeline behaviour. Currently, the only built-in complex pipe is `CancellablePipe<I, O>`.
+Complex pipes, on the other hand, can take advantage of public methods within the pipeline class to enable the formation of complex pipeline behaviour. Currently, the only built-in complex pipe is `CancellablePipe<I, O>`. 
 
 ### Custom Pipes
 
@@ -41,6 +41,19 @@ public interface ListenerPipe<I> extends StandardPipe<I, I> {
 ```
 
 Another important thing to note here is how all the method signatures have `throws Exception`. This means you can avoid having to catch any exceptions thrown in your pipe as this is handled by the pipeline. Any exception thrown by a pipe will be automatically caught and passed to the next pipe in the pipeline.
+
+### Built-in Pipes
+
+All the Pipeline API's built-in pipes are summarised in the table below:
+
+Class            | Input Types                               | Return Type
+-----------------|-------------------------------------------|--------------------------
+StandardPipe     |`Exceptional<I>`                           |`O`
+InputPipe        |`I`                                        |`O`
+Pipe             |`I`, `Throwable`                           |`O` 
+ListenerPipe     |`I`                                        |`void`
+ComplexPipe      |`AbstractPipeline<?, I>`, `I`, `Throwable` |`O`
+CancellablePipe  |`Runnable`, `I`, `Throwable`               |`O`
 
 ## Pipeline Usage
 
