@@ -112,6 +112,22 @@ int output = pipeline.processUnsafe(3);
 output = pipeline.processUnsafe(2);
 ```
 
+#### Removing Pipes
+
+There are two ways that you can remove pipes from a pipeline, using either `removeLastPipe` or `removePipeAt`, where pipes are stored in the order they are added to the pipeline. Both these methods check for the index being out of bounds, in which case nothing is removed.
+
+```java
+AbstractPipeline<Integer, Integer> pipeline = new Pipeline<Integer>()
+    .addPipe(InputPipe.of(input -> input * 2))
+    .addPipe(InputPipe.of(input -> input + 3))
+    .addPipe(InputPipe.of(input -> input - 1));
+
+int output = pipeline.processUnsafe(8); // 18
+
+pipeline.removeLastPipe();
+output = pipeline.processUnsafe(8); // 19
+```
+
 ### Pipeline Example
 
 One example of where a pipeline may be useful is in an event bus. By utilising a pipeline for the event bus, this provides an easy way to process events as the pipeline handles distributing the event to each listener along with catching any exceptions that may be thrown by listeners. Without getting too much into the finer details, let's see how an event bus may be implemented using a `Pipeline<I>`.
