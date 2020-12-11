@@ -35,5 +35,5 @@
 
 **Other**
 - `WIP` [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
-- `WIP` [Server Referencing](https://github.com/GuusLieben/DarwinServer/wiki/Server-Functions)
+- `WIP` [Server Functions](https://github.com/GuusLieben/DarwinServer/wiki/Server-Functions)
 - [Injection](https://github.com/GuusLieben/DarwinServer/wiki/Injection)
