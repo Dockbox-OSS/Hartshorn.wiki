@@ -20,14 +20,18 @@
 - `WIP` [Players](https://github.com/GuusLieben/DarwinServer/wiki/Players)
 - `WIP` [Locations](https://github.com/GuusLieben/DarwinServer/wiki/Locations)
 
-**Extensions**
+**Utility extensions**
 - **Piping API**
   - [Pipeline](https://github.com/GuusLieben/Selene/wiki/Pipeline)
 - **Data Structures**
   - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
   - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
 - **Tool Binding**
-  - `WIP` [Tools](https://github.com/GuusLieben/Selene/wiki)
+  - `WIP` Tools
+- **SQL Persistence**
+  - `WIP` SQL Manager
+- **Additional Events**
+  - `WIP` FAWE Events & Processors
 
 **Other**
 - `WIP` [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
