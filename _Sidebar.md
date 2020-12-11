@@ -1,5 +1,5 @@
 - `WIP` [About](https://github.com/GuusLieben/DarwinServer/wiki)
-- `WIP` [Maven](https://github.com/GuusLieben/DarwinServer/wiki/Maven)
+- [Maven](https://github.com/GuusLieben/DarwinServer/wiki/Maven)
 - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
 
 **Future APIs**
