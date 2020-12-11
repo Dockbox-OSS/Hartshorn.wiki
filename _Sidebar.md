@@ -33,7 +33,7 @@
   - [Registry](https://github.com/GuusLieben/Selene/wiki/Registry)
   - [Table](https://github.com/GuusLieben/Selene/wiki/Table)
 - **Tool Binding**
-  - `WIP` Tools
+  - [Tools](https://github.com/GuusLieben/Selene/wiki/Tool-Binding)
 - **SQL Persistence**
   - `WIP` SQL Manager
 - **Additional Events**
