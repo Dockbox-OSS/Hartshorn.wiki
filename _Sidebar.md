@@ -1,5 +1,5 @@
 **Getting Started**
-- `WIP` [About](https://github.com/GuusLieben/DarwinServer/wiki)
+- [About](https://github.com/GuusLieben/DarwinServer/wiki)
 - [Maven](https://github.com/GuusLieben/DarwinServer/wiki/Maven)
 
 **Developers**
