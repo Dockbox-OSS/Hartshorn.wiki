@@ -44,7 +44,7 @@ Another important thing to note here is how all the method signatures have `thro
 
 ### Built-in Pipes
 
-All the Pipeline API's built-in pipes are summarised in the table below:
+All the Pipeline API's built-in pipes are summarised in the table below, where `I` is the input type and `O` is the output type:
 
 Class            | Input Types                               | Return Type
 -----------------|-------------------------------------------|--------------------------
@@ -90,7 +90,7 @@ int output = new Pipeline<Integer>()
 
 #### Processing Data
 
-Pipelines also provide several different ways of processing data for both collections and individual pieces of data which are summarised in the table below. Which one you use depends on your particular situation.
+Pipelines also provide several different ways of processing data for both collections and individual pieces of data which are summarised in the table below, where `I` is the input type and `O` is the output type. Which one you use depends on your particular situation.
 
 Method          | Input         | Returns              | Note                    
 ----------------|---------------|----------------------|-------------------
