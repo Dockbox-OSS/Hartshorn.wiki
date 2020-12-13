@@ -4,7 +4,7 @@
 
 **Developers**
 - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
-- `WIP` [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
+- [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
 - `WIP` [Server Functions](https://github.com/GuusLieben/DarwinServer/wiki/Server-Functions)
 - [Injection](https://github.com/GuusLieben/DarwinServer/wiki/Injection)
 
