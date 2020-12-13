@@ -5,6 +5,9 @@ The `Key<K, A>` type is a completely dynamic key which projects its behavior ont
 
 Non-persistent keys can only apply to the type their constraint accepts, this type is set by the `K` argument. Additionally, only values within the constraint of type argument `A` can be applied.
 
+## Transactions
+When using keys on types, it is possible the key is rejected when being set. Unlike `KeyHolder.get(Key)`, which returns a `Exceptional<T>` holding the potential value, setters typically return `void`. As exceptions are typically handled internally (see 'Creating non-persistent keys') it may be relevant to return these if relevant. This is where `TransactionResult` comes in. A `TransactionResult` is either the `success()` instance, which is derived from a constant, or provides a `ResourceEntry`. If the transaction fails, the provided `ResourceEntry` should be passed directly to a `CommandSource`, or be handled as a exception.
+
 ## Creating non-persistent keys
 There are no explicit implementations of neither `Key` nor `RemovableKey`, instead you can use `SeleneUtils.dynamicKeyOf` to create a key from a given getter, setter, and if applicable remover. There are additional methods which allow you to more safely handle getter and setter behavior, for all methods the remover is optional.
 | Method                    | Setter                                     | Getter                                                                               |
@@ -64,9 +67,10 @@ Now that our key is defined, we want to set a command to be executed to a given 
 Item<?> item = ...
 item.set(TOOL_COMMAND, "/selene");
 ````
-And finally, if the player performs a action, we want to obtain the command and execute it if a command was defined:
+And finally, if the player performs an action, we want to obtain the command and execute it if a command was defined:
 ```java
-public void onPlayerAction(Player player) {
+@Listener
+public void onPlayerAction(PlayerActionEvent event, @Getter("getPlayer") Player player) {
     item.get(TOOL_COMMAND).ifPresent(player::execute);
 }
 ```
