@@ -1,6 +1,6 @@
 Pipelines provide an easy, type-safe and exception-safe means of breaking up large operations into smaller steps, known as pipes; with the pipes being executed in series. A collection of these pipes form a pipeline, where the result of the previous pipe becomes the input for the next pipe. 
 
-The pipeline API consists of 2 built-in pipelines: `ConvertiblePipeline<P, I>` and `Pipeline<I>`, along with an `AbstractPipeline<P, I>` from which they both derive. There are also a number of built-in pipes, which allow you to customise what inputs you receive for a particular step. The pipelines are designed to be pipe independent, so that you can create and use custom pipes with the built-in pipelines without having to make your own pipeline class.
+The pipeline API consists of 2 built-in pipelines: `ConvertiblePipeline<P, I>` and `Pipeline<I>`, along with an `AbstractPipeline<P, I>` from which they both derive. There are also a number of built-in pipes, which allow you to customise what inputs you receive for a particular step. The pipelines are designed to be pipe independent so that you can create and use custom pipes with the built-in pipelines without having to make your own pipeline class.
 
 ## Pipes
 
@@ -203,12 +203,25 @@ List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloM
 
 ## Convertible Pipeline Usage
 
-The other built in pipeline is the `ConvertiblePipeline<P, I>`, where `P` is the input type of the very first pipeline and `I` is the input type of the current pipeline. `ConvertiblePipeline<P, I>` has all the functionality of `Pipeline<I>`, however, this pipeline can be converted between types while still remaining type-safe. 
+The other built-in pipeline is the `ConvertiblePipeline<P, I>`, where `P` is the input type of the very first pipeline and `I` is the input type of the current pipeline. The convertible pipeline has all the functionality of `Pipeline<I>`, however, this pipeline can be converted between types while still remaining type-safe in a manner similar to that of a linked-list.
 
 ### Convertible Pipeline Source
 
-A `ConvertiblePipeline<P, I>` cannot be directly instantiated, this is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as for the first `ConvertiblePipeline<P, I>`, the types of `P` and `I` are the same. When you convert the pipeline, this created a new `ConvertiblePipeline<P, K>` of the new input type `K`. 
+A `ConvertiblePipeline<P, I>` cannot be directly instantiated, this is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as the first `ConvertiblePipeline<P, I>` will always have the same types for `P` and `I`. When instantiating a `ConvertiblePipelineSource<I>`, you will need to pass in a `Class<I>`, which will be used to ensure type-safety, particularly when cancelling the pipeline.
 
 ### Converting Convertible Pipelines
 
-The `ConvertiblePipeline<P, I>` can converted by calling the 
+The `ConvertiblePipeline<P, I>` can be converted by calling `convertPipeline` which takes in a non-null `Function<? super I, K>`, as the converter and a non-null `Class<K>` where `K` is the input type of the new pipeline. This creates a new `ConvertiblePipeline<P, K>` which internally stores references of the next pipeline and previous pipeline respectively.
+
+```java
+float output = new ConvertiblePipelineSource<>(Integer.class)
+    .addPipe(
+        InputPipe.of(input -> input * 2)
+    ).convertPipeline(
+        integer -> (float)integer, Float.class
+    ).addPipe(
+        InputPipe.of(input -> input / 5F)
+    ).addPipe(
+        InputPipe.of(input -> input * 2)
+    ).processUnsafe(18); // 14.4F
+```
