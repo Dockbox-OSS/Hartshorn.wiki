@@ -63,7 +63,7 @@ The first built-in pipeline is simply `Pipeline<I>`. It cannot have its type cha
 
 #### Adding Pipes
 
-There are several different ways that pipes can be added to the pipeline, either individually, as varargs, or as a collection, utilising either lambda expressions or method references. The different ways are demonstrated in the pipeline below:
+There are several different ways that pipes can be added to the pipeline, either individually, as varargs, or as a collection, utilising either lambda expressions or method references. You can also add another pipeline, which just internally adds the pipes of the new pipeline as a collection. The different ways are demonstrated in the pipeline below:
 
 ```java
 private int doubleNumber(int number) {
