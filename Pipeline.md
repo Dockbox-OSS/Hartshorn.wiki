@@ -200,3 +200,15 @@ Event pipelinesAreCoolMessage = new ChatEvent("Don't you think pipelines are coo
 Exceptional<Event> output = this.eventBus.process(helloMessage);
 List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloMessage, pipelinesAreCoolMessage)); 
 ```
+
+## Convertible Pipeline Usage
+
+The other built in pipeline is the `ConvertiblePipeline<P, I>`, where `P` is the input type of the very first pipeline and `I` is the input type of the current pipeline. `ConvertiblePipeline<P, I>` has all the functionality of `Pipeline<I>`, however, this pipeline can be converted between types while still remaining type-safe. 
+
+### Convertible Pipeline Source
+
+A `ConvertiblePipeline<P, I>` cannot be directly instantiated, this is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as for the first `ConvertiblePipeline<P, I>`, the types of `P` and `I` are the same. When you convert the pipeline, this created a new `ConvertiblePipeline<P,K>` of the new input type. 
+
+### Converting Convertible Pipelines
+
+The `ConvertiblePipeline<P, I>` can converted by calling the 
