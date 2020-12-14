@@ -207,7 +207,7 @@ The other built in pipeline is the `ConvertiblePipeline<P, I>`, where `P` is the
 
 ### Convertible Pipeline Source
 
-A `ConvertiblePipeline<P, I>` cannot be directly instantiated, this is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as for the first `ConvertiblePipeline<P, I>`, the types of `P` and `I` are the same. When you convert the pipeline, this created a new `ConvertiblePipeline<P,K>` of the new input type. 
+A `ConvertiblePipeline<P, I>` cannot be directly instantiated, this is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as for the first `ConvertiblePipeline<P, I>`, the types of `P` and `I` are the same. When you convert the pipeline, this created a new `ConvertiblePipeline<P, K>` of the new input type `K`. 
 
 ### Converting Convertible Pipelines
 
