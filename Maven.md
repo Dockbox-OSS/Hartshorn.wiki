@@ -8,7 +8,8 @@ The base for integrated extensions. These are isolated from all platform impleme
 - **Sponge 1.12** (`sponge-1.12`)  
 The platform implementation for [Sponge 1.12 API 7](https://github.com/SpongePowered/SpongeForge/).
 - **Darwin** (`darwin`)
-Contains extensions specific to Darwin Reforged. These are only accessible to developers of Darwin Reforged. _(Want to disable this module? Go to the base `pom.xml` and remove `darwin` from `project.modules`)_
+Contains extensions specific to Darwin Reforged. These are only accessible to developers of Darwin Reforged.  
+_(Want to disable this module? Go to the base `pom.xml` and remove `darwin` from `project.modules`)_
 
 ## Prerequisites
 - [Java](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html) 8
