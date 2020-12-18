@@ -13,6 +13,14 @@ Contains extensions specific to Darwin Reforged. These are only accessible to de
 ## Prerequisites
 - [Java](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html) 8
 
+## Configurations
+| Goal                       | Configuration             |
+|----------------------------|---------------------------|
+| Install (all)              | `mvn clean install`             |
+| Install (excluding Darwin) | `mvn -pl -darwin clean install` |
+| Generate JavaDocs          | `mvn javadoc:aggregate`         |
+| Test server (Sponge)       | [Development Server - Sponge](https://github.com/GuusLieben/Selene/wiki/Maven#sponge-112) |
+
 ## Building
 Selene uses Maven to automate builds, performing several steps before and after a build has completed.  
 To build, use `mvn clean install` or `mvn -pl -darwin clean install` (if you wish to skip Darwin extensions).
