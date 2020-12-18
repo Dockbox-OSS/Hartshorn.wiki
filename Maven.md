@@ -14,8 +14,10 @@ Contains extensions specific to Darwin Reforged. These are only accessible to de
 - [Java](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html) 8
 
 ## Building
-Selene uses Maven to automate builds, performing several steps before and after a build has completed. To build, use
-`mvn clean install` or `mvn -pl -darwin clean install` (if you wish to skip Darwin extensions). Builds can then be found under `/dist/` in the base directory where you cloned Selene. Builds are
+Selene uses Maven to automate builds, performing several steps before and after a build has completed.  
+To build, use `mvn clean install` or `mvn -pl -darwin clean install` (if you wish to skip Darwin extensions).
+
+Builds can then be found under `/dist/` in the base directory where you cloned Selene. Builds are
 separated into different sub-directories based on the module that has been built. Usually you'll only need platform
 specific builds, like Sponge which can be found in `/dist/sponge/`.
 
