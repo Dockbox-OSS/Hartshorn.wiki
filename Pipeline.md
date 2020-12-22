@@ -155,7 +155,9 @@ Assert.assertEquals(5, output);
 
 ### Pipeline Example
 
-One example of where a pipeline may be useful is in an event bus. By utilising a pipeline for the event bus, this provides an easy way to process events as the pipeline handles distributing the event to each listener along with catching any exceptions that may be thrown by listeners. Without getting too much into the finer details, let's see how an event bus may be implemented using a `Pipeline<I>`.
+One example of where a pipeline may be useful is for an event bus. By utilising a pipeline for the event bus, this prevents you from having to deal with the distribution of events to each listener, catching exceptions thrown by listeners and ensuring that an error in one listener doesn't impact the other listeners in the event bus. Without getting too much into the finer details, let's see how an event bus may be implemented using a `Pipeline<I>`. 
+
+Consider the following event listeners.
 
 ```java
 public class EventListeners {
@@ -185,12 +187,13 @@ public class EventListeners {
 }
 ```
 
-This class has 2 event listeners, one which responds to "Hello" and the other that modifies the event's message if it contains "pipelines are cool". These can then be very easily registered to the event bus by utilising the `ListenerPipe` we defined previously.
+This class has 2 event listeners; one which responds to "_Hello_" and the other that modifies the event's message if it contains "_pipelines are cool_". These can be very easily registered to the event bus by utilising the `ListenerPipe` we defined previously.
 
 ```java
 private Pipeline<Event> eventBus = new Pipeline<>();
 
 public void registerListeners(Object listener) {
+    // Returns a collection of all the methods in the listener object annotated with @Listener.
     Collection<Method> methods = SeleneUtils.getAnnotedMethods(listener.getClass(), Listener.class, l -> true);
 
     for (Method method : methods) {
@@ -203,7 +206,7 @@ public void registerListeners(Object listener) {
 this.registerListeners(new EventListeners());
 ```
 
-From there, we can either process events individuals or as a collection.
+From there, we can either process events individually or as a collection.
 
 ```java
 Event helloMessage = new ChatEvent("Hello Pumbas!");
