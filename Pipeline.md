@@ -94,36 +94,15 @@ Pipelines also provide several different ways of processing data for both collec
 
 Method          | Input         | Returns              | Note                    
 ----------------|---------------|----------------------|-------------------
-process         |`I`            |`Exceptional<I>`      | The output wrapped in an exceptional.
-processUnsafe   |`I`            |`I`                   | The output returned may be null.
-processAll      |`Collection<I>`|`List<Exceptional<I>>`| Each output wrapped in an exceptional.
-processAllSafe  |`Collection<I>`|`List<I>`             | Null outputs are excluded from the returned list.
-processAllUnsafe|`Collection<I>`|`List<I>`             | All the outputs are returned and may be null.
+process         |`I`            |`Exceptional<O>`      | The output wrapped in an exceptional.
+processUnsafe   |`I`            |`O`                   | The output returned may be null.
+processAll      |`Collection<I>`|`List<Exceptional<O>>`| Each output wrapped in an exceptional.
+processAllSafe  |`Collection<I>`|`List<O>`             | Null outputs are excluded from the returned list.
+processAllUnsafe|`Collection<I>`|`List<O>`             | All the outputs are returned and may be null.
 
 #### Passing Forwards
 
 Let's consider what happens if a pipe throws an exception. In this situation, the thrown exception is automatically captured and passed to the next pipe, however, this also means that the pipe is unable to return an output. In this situation, the pipeline _passes forward_ the previous input. This is particularly significant in the case of something like an event bus where you don't want the pipeline to be reliant on the implementation of a particular listener. By _passing forward_ the previous input, the event can continue to be passed on to subsequent pipes, enabling the continuation of the event bus. 
-
-#### Cancellable Pipes
-
-Pipelines can also be cancelled by utilising the built-in `CancellablePipe<I, O>`. By default, pipelines aren't cancellable and so if you try and add a cancellable pipe, this will cause an `IllegalPipeException`. To enable a pipeline to be cancelled, you must first call `setCancellable(true)`, this enables you to add cancellable pipes which can run `cancelPipeline` to cancel the pipeline. When a pipeline is cancelled, the output up until that point is returned, as illustrated below:
-
-```java
-AbstractPipeline<Integer, Integer> pipeline = new Pipeline<Integer>()
-    .setCancellable(true)
-    .addPipe(InputPipe.of(input -> input * 2))
-    .addPipe(CancellablePipe.of((cancelPipeline, input, throwable) -> {
-        if (5 > input) cancelPipeline.run();
-        return input;
-    }))
-    .addPipe(InputPipe.of(input -> input * input));
-
-// Pipeline isn't cancelled - output = 36
-int output = pipeline.processUnsafe(3); 
-
-// Pipeline is cancelled - output = 4
-output = pipeline.processUnsafe(2);
-```
 
 #### Removing Pipes
 
@@ -139,6 +118,39 @@ int output = pipeline.processUnsafe(8); // 18
 
 pipeline.removeLastPipe();
 output = pipeline.processUnsafe(8); // 19
+```
+
+#### Cancel Behaviours
+
+Pipelines can also be cancelled by utilising the built-in `CancellablePipe<I, O>`. By default, pipelines aren't cancellable and so if you try and add a cancellable pipe and then process a piece of data, this will cause an `IllegalPipeException`. This can be changed by calling `setCancelBehaviour`, which takes in a `CancelBehaviour`. The various `CancelBehaviours` determine how the pipeline should respond if it is cancelled and are summarised in the table below. It's important to note that not every `CancelBehaviour` can be used for both pipelines, trying to do so will cause an `UnsupportedOperationException`.
+
+Cancel Behaviour | Supported Pipelines | Description
+-----------------|---------------------|------------------------------
+Uncancellable    | Both                | The default `CancelBehaviour` of pipelines which prevents it from being cancelled.
+Discard          | Both                | The output of the pipeline up until it's cancelled is discarded and null is returned.
+Return           | Both                | The output of the pipeline up until it's cancelled is returned as-is. In ConvertiblePipeline`s this can cause a `ClassCastException` if not correctly handled.             
+Convert          |`ConvertiblePipeline`| The output of the pipeline up until it's cancelled is returned by first converting to the output type.
+
+
+**Note:** _In `ConvertiblePipeline`s, setting a `CancelBehaviour` applies to all the pipelines and so it is not possible to have multiple `CancelBehaviour`s. Instead, the one set last is what will be used._
+
+```java
+AbstractPipeline<Integer, Integer> pipeline = new Pipeline<Integer>()
+    .setCancelBehaviour(CancelBehaviour.RETURN)
+    .addPipe(InputPipe.of(input -> input + 1))
+    .addPipe(CancellablePipe.of((cancelPipeline, input, throwable) -> {
+        if (2 < input) cancelPipeline.run();
+        return input;
+    }))
+    .addPipe(InputPipe.of(input -> input * 2));
+
+// Pipeline isn't cancelled
+int output = pipeline.processUnsafe(0);
+Assert.assertEquals(2, output);
+
+// Pipeline is cancelled
+output = pipeline.processUnsafe(4);
+Assert.assertEquals(5, output);
 ```
 
 ### Pipeline Example
@@ -203,15 +215,15 @@ List<Exceptional<Event>> outputs = this.eventBus.processAll(Arrays.asList(helloM
 
 ## Convertible Pipeline Usage
 
-The other built-in pipeline is the `ConvertiblePipeline<P, I>`, where `P` is the input type of the very first pipeline and `I` is the input type of the current pipeline. The convertible pipeline has all the functionality of `Pipeline<I>`, however, this pipeline can be converted between types while still remaining type-safe in a manner similar to that of a linked-list.
+The other built-in pipeline is the `ConvertiblePipeline<P, I>`, where `P` is the input type of the very first pipeline and `I` is the input type of the current pipeline. The convertible pipeline has all the functionality of `Pipeline<I>`, however, this pipeline can also be converted between types, while still remaining type-safe.
 
 ### Convertible Pipeline Source
 
-A `ConvertiblePipeline<P, I>` cannot be directly instantiated, this is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as the first `ConvertiblePipeline<P, I>` will always have the same types for `P` and `I`. When instantiating a `ConvertiblePipelineSource<I>`, you will need to pass in a `Class<I>`, which will be used to ensure type-safety, particularly when cancelling the pipeline.
+A `ConvertiblePipeline<P, I>` cannot be directly instantiated. This is instead done through a `ConvertiblePipelineSource<I>` which extends `ConvertiblePipeline<I, I>` as the first `ConvertiblePipeline<P, I>` will always have the same types for `P` and `I`. When instantiating a `ConvertiblePipelineSource<I>`, you will need to pass in a `Class<I>`, which will be used to ensure type-safety.
 
-### Converting Convertible Pipelines
+### Converting
 
-The `ConvertiblePipeline<P, I>` can be converted by calling `convertPipeline` which takes in a non-null `Function<? super I, K>`, as the converter and a non-null `Class<K>` where `K` is the input type of the new pipeline. This creates a new `ConvertiblePipeline<P, K>` which internally stores references of the next pipeline and previous pipeline respectively.
+The `ConvertiblePipeline<P, I>` can be converted by calling `convertPipeline` which takes in a non-null `Function<? super I, K>`, as the converter and a non-null `Class<K>` where `K` is the input type of the new pipeline. This creates a new `ConvertiblePipeline<P, K>` which internally stores references of the next pipeline and previous pipeline respectively in a linked-list like manner.
 
 ```java
 float output = new ConvertiblePipelineSource<>(Integer.class)
