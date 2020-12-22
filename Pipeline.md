@@ -223,7 +223,7 @@ A `ConvertiblePipeline<P, I>` cannot be directly instantiated. This is instead d
 
 ### Converting
 
-The `ConvertiblePipeline<P, I>` can be converted by calling `convertPipeline` which takes in a non-null `Function<? super I, K>`, as the converter and a non-null `Class<K>` where `K` is the input type of the new pipeline. This creates a new `ConvertiblePipeline<P, K>` which internally stores references of the next pipeline and previous pipeline respectively in a linked-list like manner.
+The `ConvertiblePipeline<P, I>` can be converted by calling `convertPipeline` which takes in a non-null `Function<? super I, K>`, as the converter and a non-null `Class<K>` where `K` is the input type of the new pipeline. This creates a new `ConvertiblePipeline<P, K>` which internally stores references of the next pipeline and previous pipeline in a linked-list like manner.
 
 ```java
 float output = new ConvertiblePipelineSource<>(Integer.class)
