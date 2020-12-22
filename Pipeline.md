@@ -6,7 +6,7 @@ The pipeline API consists of 2 built-in pipelines: `ConvertiblePipeline<P, I>` a
 
 Pipes provided the means to manipulate the data being processed by the pipeline. Pipes can be split into two different categories, depending on whether they extend `StandardPipe<I, O>` or `ComplexPipe<I, O>`. Standard pipes primarily only provide alternative ways of presenting the data within the pipeline to that specific pipe. By default, the standard pipe takes in an `Exceptional<I>`, however, some of the built-in standard pipes have override this so that it can be displayed in different ways. For example: 
 
-```c#
+```java
 Pipe#execute(I input, Throwable throwable) -> O
 
 InputPipe#execute(I input) -> O
