@@ -1,6 +1,6 @@
 **Getting Started**
 - [About](https://github.com/GuusLieben/DarwinServer/wiki)
-- [Maven](https://github.com/GuusLieben/DarwinServer/wiki/Maven)
+- [Gradle](https://github.com/GuusLieben/DarwinServer/wiki/Gradle)
 
 **Developers**
 - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
