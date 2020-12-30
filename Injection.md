@@ -19,11 +19,11 @@ Selene uses a combination of several instance and binding based injector modules
 
 It is also possible to define custom class bindings using `Selene#bindUtility`.
 ```java
-Selene.bindUtility(ICustomThing.class, CustomThing.class);
+SeleneUtils.INJECT.bindUtility(ICustomThing.class, CustomThing.class);
 ```
 
 ## Global bindings
-Global bindings provide utilities, services, and buses which are internally defined within Selene. These instances can be obtained easily using `Selene.getInstance(UtilityClass.class)`, `UtilityClass` being the utility, service, or bus you wish to use.
+Global bindings provide utilities, services, and buses which are internally defined within Selene. These instances can be obtained easily using `SeleneUtils.INJECT.getInstance(UtilityClass.class)`, `UtilityClass` being the utility, service, or bus you wish to use.
 
 ## Extension based injection
 ### Extension construction
@@ -44,20 +44,20 @@ public class ExtensionUtility {
 ```
 ```java
 // Using the extension instance
-Selene.getInstance(ExtensionUtility.class, this);
+SeleneUtils.INJECT.getInstance(ExtensionUtility.class, this);
 
 // Using the extension class, useful when calling the construction through another class
-Selene.getInstance(ExtensionUtility.class, DemoExtension.class);
+SeleneUtils.INJECT.getInstance(ExtensionUtility.class, DemoExtension.class);
 ```
 
 ## Injecting members
 To allow late injection of members, for example when a type needs to be instantiated using a specific method, it is also possible to inject all global, platform, and extension specific bindings. The extension is optional.
 ```java
 // Injecting without extension specific bindings
-Selene.injectMembers(utilityInstance);
+SeleneUtils.INJECT.injectMembers(utilityInstance);
 
 // Injecting with extension specific bindings, accepts either the instance or class of the extension
-Selene.injectMembers(utilityInstance, DemoExtension.class);
+SeleneUtils.INJECT.injectMembers(utilityInstance, DemoExtension.class);
 ```
 
 ## Platform bindings
@@ -66,3 +66,9 @@ Platform bindings allow for additional bindings which can be used by platform sp
 ## Additional properties
 Sometimes it's useful to pass properties into a instance early on, however not all implementations may need or respect these properties. To allow this either way, it is possible for implementations to have `InjectorProperty<T>` members which hold a key and value of type `T`. If these are present the properties can be injected into fields or constructor parameters as usual.  
 Additionally, it is possible for a implementation to implement `InjectableType`, adding the `stateEnabling(InjectorProperty<T>...)` method. This method allows for after-early injection. It also adds the `canEnable` method, which returns either true or false. This method should commonly be used as verification that a type is ready to enable. A type can for example still be busy constructing asynchronously, making it so it cannot enable yet.
+
+### Annotation mocking
+Sometimes it is relevant to be able to mimick a value annotated with a binding annotation (e.g. `@Inject`). Typically this is not directly possible when requesting types dynamically. To enable developers to mimick annotations, provide a `AnnotationProperty`. For example when requesting a `FileManager` for bulk operations, we'll want to request a implementation which is capable of this action:
+```java
+FileManager bulkManager = SeleneUtils.INJECT.getInstance(FileManager.class, AnnotationProperty.of(Bulk.class));
+```
