@@ -1,14 +1,20 @@
-Selene includes a custom powerful and dynamic file management framework, based on [Configurate](https://github.com/SpongePowered/Configurate) and additional features provided by [Neutrino](https://github.com/NucleusPowered/Neutrino). As the framework uses Configurate, all extensions have complete access to Configurate directly, though it is recommended to use the [ConfigurateManager](https://github.com/GuusLieben/Selene/blob/master/selene-core/src/main/kotlin/org/dockbox/selene/core/util/files/ConfigurateManager.kt) for uninterrupted reading/writing of data models. 
+Selene includes a custom powerful and dynamic file management framework. There are several default implementations available to store data in YAML or XML. Any implementation of FileManager will have a preferred file type which is used when storing files. While this is often not directly relevant to any extension using the manager, you can get the file type using `cm.getFileType()` which returns a [FileType](https://github.com/GuusLieben/Selene/blob/master/selene-core/src/main/kotlin/org/dockbox/selene/core/util/files/FileType.kt) constant. Additionally the manager can be used to safely create a directory or file if it does not exist with `#createPathIfNotExists` and `#createFileIfNotExists`, respectively.
 
-# ConfigurateManager
-The ConfigurateManager handles easy file transactions based on custom data models, and provides access to files and directories. The instance of ConfigurateManager is provided through Selene's instance mappings, and can be obtained as seen in the code below.
+# YAML - ConfigurateManager
+The ConfigurateManager handles easy file transactions based on custom data models, and provides access to files and directories. The instance of ConfigurateManager is provided through Selene's instance mappings, and can be obtained as seen in the code below. This is also the default FileManager when no additional format is indicated.
 ```java
-ConfigurateManager cm = Selene.provide(ConfigurateManager.class);
+FileManager fm = Selene.provide(FileManager.class);
 ```
-Any implementation of ConfigurateManager will have a preferred file type which is used when storing files. While this is often not directly relevant to any extension using the manager, you can get the file type using `cm.getFileType()` which returns a [FileType](https://github.com/GuusLieben/Selene/blob/master/selene-core/src/main/kotlin/org/dockbox/selene/core/util/files/FileType.kt) constant. Additionally the manager can be used to safely create a directory or file if it does not exist with `#createPathIfNotExists` and `#createFileIfNotExists`, respectively.
+_Note_: The ConfigurateManager may have difficulty storing generic data.
+
+# XML - XStreamManager
+The XStreamManager also handles file transactions based on any custom data model. Unlike the ConfigurateManager the XStreamManager is less biased and therefore easier to use when storing bulk data. The instance of XStreamManager is provided through Selene's instance mappings, and can be obtained using the code below.
+```java
+FileManager fm = Selene.provide(FileManager.class, AnnotationProperty.of(Bulk.class));
+```
 
 # File access
-The ConfigurateManager provides several methods to quickly obtain directories and files related to specific purposes. This can be useful when you do not need to be aware of where a file is stored, and only need the information inside it as quickly as possible. This is often the case for configuration files for extensions.
+Any FileManager provides several methods to quickly obtain directories and files related to specific purposes. This can be useful when you do not need to be aware of where a file is stored, and only need the information inside it as quickly as possible. This is often the case for configuration files for extensions.
 
 Several options are provided to obtain a `Path` instance of the directory for the following directories:
 - Server root, `#getServerRoot`. Returns the location of the server root, where e.g. the Minecraft starter jar is stored.
@@ -21,30 +27,40 @@ Several options are provided to obtain a `Path` instance of the directory for th
 - Mod configurations, `#getModdedPlatformModsConfigDir`. Returns the base directory in which mod configurations are stored, returned as Optional as a non-modded platform will not have this directory.
 - Plugin configurations, `#getPlatformPluginsConfigDir`. Returns the base directory in which platform plugin configuration files are stored.
 
-Besides these default directories, it is also possible to quickly obtain data and configuration files for extensions. If only the `@Extension` header is passed this will return the default file for that extension, this is completely managed by the manager.
+Besides these default directories, it is also possible to quickly obtain data and configuration files for extensions. If only the `@Extension` header or type is passed this will return the default file for that extension, this is completely managed by the manager.
 ```java
 Extension ex = ...
-ConfigurateManager cm = Selene.provide(ConfigurateManager.class);
+Class<?> type = MyExtension.class;
+FileManager cm = Selene.provide(FileManager.class);
 Path dataFile = cm.getDataFile(ex);
-Path configFile = cm.getConfigFile(ex);
+Path configFile = cm.getConfigFile('type);
 ```  
-If a extension uses multiple configuration/data files, it is also possible to get files under a different name for that extension by passing the filename _without a file extension_ as well as the `@Extension` header. File extensions are automatically generated by the manager. If you do not have direct access to the `@Extension` header of a extension, pass the `Class<?>` of the extension into [ServerReference](https://github.com/GuusLieben/Selene/wiki/Server-Functions) methods.
+If an extension uses multiple configuration/data files, it is also possible to get files under a different name for that extension by passing the filename _without a file extension_ as well as the `@Extension` header or extension type. File extensions are automatically generated by the manager.
 ```java
 Extension ex = ...
-ConfigurateManager cm = Selene.provide(ConfigurateManager.class);
+FileManager cm = Selene.provide(FileManager.class);
 Path secondaryDataFile = cm.getDataFile(ex, "secondary-data-file");
 Path categoryConfigFile = cm.getConfigFile(ex, "categories");
 ```
 
-# Preparing data models
-As the file framework is based around Configurate, it is easy to create data models. Selene adds additional supported data types, making it easy to store complex models. Data models can be designed as a normal Java or Kotlin class, holding _Nullable_ attributes/fields. To mark a type as data type, it should be annotated with `@ConfigSerializable`, with any configurable fields having at least the `@Setting` annotation. By providing a value to a field when defining it, the value will be used as a default if there is no value present in a file.
+# Preparing data models - XStreamManager
+The XStreamManager accepts any POJO. Recursive references are handled appropriately, however you may wish to ignore or alias certain fields and types. Annotating any field with `@Ignore` will omit the field from being saved and loaded by the FileManager. Additionally, annotating any field or type with `@Alias` will ensure the alias is used when writing to XML. This is especially useful if you want your data file to remain human readable, as types without an alias are stored as `com.example.Object`.
+```java
+@Alias("extension-config")
+public class SampleExtensionConfig {
 
-Additionally, Neutrino adds several extra annotations which can be used on `@Setting` annotated fields.
-- `Default` annotation, for specifying the default setting as the serialised string when a null object is assigned, allowing for the prevention of loading of complex objects until it's sure the default is needed.
-- `DoNoGenerate` annotation, prevents a configuration setting from being generated unless it is not the default.
-- `ProcessSetting` annotation, for specifying extra transformations that need to be performed on the serialised string before or after object mapping. Some SettingProcessors to set items in a list as lower case, or to remove the first / character from a setting have been included.
+    @Alias("lang")
+    public Language language = Language.EN_US;
 
-Additionally it adds the ability to set a comment processor that can transform the `comment` string in the @Setting annotation into something different, useful for localisation purposes.
+    public Map<String, String> dictionary = new HashMap<>();
+
+    @Ignore
+    public String ignoredValue;
+}
+```
+
+# Preparing data models - ConfigurateManager
+As the ConfigurateManager's name may suggest, it is based around Configurate, making it easy to create data models. Selene adds additional supported data types, making it easy to store complex models. Data models can be designed as a regular POJO, holding _Nullable_ attributes/fields. To mark a type as data type, it should be annotated with `@ConfigSerializable`, with any configurable fields having at least the `@Setting` annotation. By providing a value to a field when defining it, the value will be used as a default if there is no value present in a file.
 
 ```java
 @ConfigSerializable
@@ -54,7 +70,6 @@ public class SampleExtensionConfig {
     public Language language = Language.EN_US;
 
     @Setting
-    @ProcessSetting(RemoveFirstSlashIfExistsSettingProcessor.class) // Removes the first '/' from a value
     public Map<String, String> dictionary = new HashMap<>();
 
     public String ignoredValue;
@@ -62,8 +77,6 @@ public class SampleExtensionConfig {
 ```
 
 ## Additional type serialisers
-[Neutrino](https://github.com/NucleusPowered/Neutrino/tree/master/src/main/java/io/github/nucleuspowered/neutrino/typeserialisers) adds support for `byte[]`, `int[]`, `Pattern` (Regex), `Set<?>`, and `short[]` attributes. Selene adds additional support for the internal `Language` type.
-
 If you wish to add support for a custom data type, this can be done by implementing `TypeSerializer<T>`, providing implementations for serializing and deserializing data type `T`. See [LanguageTypeSerializer](https://github.com/GuusLieben/Selene/blob/master/selene-common/src/main/java/org/dockbox/selene/core/impl/util/files/serialize/LanguageTypeSerializer.java) for a sample implementation.
 ```java
 public class CustomTypeSerializer implements TypeSerializer<CustomType> {
@@ -87,8 +100,8 @@ TypeSerializers.getDefaultSerializers().registerType(TypeToken.of(CustomType.cla
 # Reading data
 After defining a data model, it is easy to collect information from any file following the format of that model. The model is returned wrapped in a `Exceptional<T>`, so you can obtain information about any possible exceptions safely. See [Exceptional](https://github.com/GuusLieben/Selene/wiki/Exceptional) for details about how this is used.
 ```java
-ConfigurateManager cm = Selene.provide(ConfigurateManager.class);
-Path cf = cm.getConfigFile(super.getExtension(DemoExtension.class));
+FileManager cm = Selene.provide(FileManager.class);
+Path cf = cm.getConfigFile(DemoExtension.class);
 Exceptional<SampleExtensionConfig> esec = cm.getFileContent(cf, SampleExtensionConfig.class);
 esec.ifPresent(sampleExtensionConfig -> {
     ...
@@ -103,8 +116,8 @@ esec.ifPresent(sampleExtensionConfig -> {
 Writing data, like reading data, is easy to do once a data model has been defined. When writing to a file with a given model, the entire file will be updated to follow that model's format, so ensure you use the same format when reading it again later.
 ```java
 SampleExtensionConfig sec = ...
-ConfigurateManager cm = Selene.provide(ConfigurateManager.class);
-Path cf = cm.getConfigFile(super.getExtension(DemoExtension.class));
+FileManager cm = Selene.provide(FileManager.class);
+Path cf = cm.getConfigFile(DemoExtension.class);
 cm.writeFileContent(cf, sec);
 ```
 
