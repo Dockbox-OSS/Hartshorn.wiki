@@ -77,20 +77,24 @@ public void commandRequiringCustomPermission(CommandSource src) {
 ```
 
 # Argument converters
-Argument converters allow for additional control of the Command API interaction, they are automatically registered to the command registry. Converters require a `Class` argument, indicating the type they convert to. And a `String` key value, indicating the type key which can be used in the `usage` argument of `@Command`. Several default implementations exist: 
-- `ConstantArgumentConverter`, which directly suggests a non-changing list of values (enum values) and allows to easily set a default value in case a conversion cannot be performed.
-- `ParserArgumentConverter`, which uses a `AbstractTypeArgumentParser` to convert the raw argument into the correct type.
-- `SimpleArgumentConverter`, which requires a function accepting the raw argument to suggest and convert arguments.
-- `SourceAwareArgumentConverter`, similar to the `SimpleArgumentconverter`, but it also takes in the `CommandSource`.
+Argument converters allow for additional control of the Command API interaction. To create custom converters and argument data types, you can create a instance of `ArgumentConverter<T>`, `T` being the resulting data type. The `AbstractArgumentConverter` takes care of key handling and automatically registers the converter to the registry. To manually register a converter, use `ArgumentConverterRegistry.registerConverter`.  
 
-## Argument suggestions
-It can often be useful to provide the user with additional information about available options when executing a command. This can be done in the form of 'suggestions'. These are shown to the user when they 'tab-complete' their command (<=1.12) or visually displayed to them as a list (>=1.13). This can be done by implementing `ArgumentConverter<T>`'s `getSuggestions`. This method accepts the `CommandSource` (if present) and the current `String` value the user has already typed. With this information you can return either a constant list (for example if you wish to display enum values) or a dynamic list (based on the information the user already entered).
+To easily create custom converters, the `CommandValueConverter<T>` can be used. This type uses only the value of a command argument and offers it to a given converter `Function<String, Exceptional<T>>`. This also takes care of suggestion provisions by accepting a optional `Function<String, Collection<String>>` which also takes the value of a command argument, and returns any valid suggestions to be shown to the user when they press [tab].  
 
-## Type converters
-As well as allowing for suggestions, it is also possible to convert raw `String` arguments to a given type. This can be done by implementing `ArgumentConverter<T>`'s `convert` method. This method, like `getSuggestions`, accepts the `CommandSource` and the `String` value of the argument. This can then be converted in any way possible, and returned as a `Exceptional` instance.
+To ensure your types get registered, you need to register your class to be instantiated during early init phases so the added converter types are validated during command processing. To do so, annotated your class with `@ArgumentProvider`. Note that this class will be instantiated and should thus only contain pre-init functionality.
+```java
+@ArgumentProvider(responsibleExtension = MyExtension.class)
+public final class CustomArgumentConverters {
+    
+    public static final ArgumentConverter<MyCustomType> CUSTOM = new CommandValueConverter<>(
+        MyCustomType.class,
+        in -> /* .. converter logic .. */ out,
+        in -> /* .. suggestion logic .. */ out,
+        "custom", "mycustomtype"
+    );
 
-## Type converter registry
-The Command API uses the `ArgumentConverterRegistry` when collecting type converters. To register custom converters early on instead of using them on the `CommandContext`, you can add it to the registry using `ArgumentConverterRegistry#registerConverter`. The default converters are pre-defined and do not have to be re-added. It is important to note that while multiple keys can be used for the same converter, the keys have the be globally unique. When registering custom types ensure either your key is unique due to the object it converts, or is prefixed by the id of your extension (e.g. `myExtensionUniqueId`).
+}
+```
 
 # CommandContext
 To provide all information required to succesfully handle command execution, all context is passed into the executing method. The context provides information about:
