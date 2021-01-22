@@ -6,6 +6,7 @@
 - [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
 - [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
 - [Injection](https://github.com/GuusLieben/DarwinServer/wiki/Injection)
+- [Proxying](https://github.com/GuusLieben/Selene/wiki/Injectable-Proxies)
 
 **Core APIs**
 - `WIP` [Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
