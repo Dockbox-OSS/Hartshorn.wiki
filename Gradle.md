@@ -5,11 +5,10 @@ Contains the low-level API for Selene, containing only core necessities to be ab
 Contains default and partial implementations of Selene's API which can be used by platform implementations.
 - **Extensions** (`extensions`)  
 The base for integrated extensions. These are isolated from all platform implementations and only communicate through Selene Core & Common. They typically provide no top-level functionality, and instead offer quicker ways to handle certain actions internally.
+  - **Sub projects**  
+    All sub-projects of this module represent a unique extension. These are isolated from each other, but dynamically included in platform projects
 - **Sponge 1.12** (`sponge-1.12`)  
 The platform implementation for [Sponge 1.12 API 7](https://github.com/SpongePowered/SpongeForge/).
-- **Darwin** (`darwin`)
-Contains extensions specific to Darwin Reforged. These are only accessible to developers of Darwin Reforged.  
-_(Want to disable this module? Go to the base `pom.xml` and remove `darwin` from `project.modules`)_
 
 ## Prerequisites
 - [Java](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html) 8
