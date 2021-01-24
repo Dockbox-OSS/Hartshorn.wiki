@@ -33,7 +33,7 @@ To allow extensions to be easily usable without producing boilerplate code, all 
 Additionally, any classes in the same package (or child packages of) the extension will be registered as event listeners.
 
 # Integrated extensions
-Integrated extensions come packaged with any implementation of Selene. These extensions include functionality which provides default behavior for Selene. They are developed in the [extensions](https://github.com/GuusLieben/Selene/tree/master/extensions/src/main/java/org/dockbox/selene/integrated) project inside Selene, where they are isolated from any implementation specific code.  
+Integrated extensions come packaged with any implementation of Selene. These extensions include functionality which provides default behavior for Selene. They are developed in the [extensions](https://github.com/GuusLieben/Selene/tree/selene-main/extensions) project inside Selene, where they are isolated from any implementation specific code.  
 These extensions usually provide commands for integration with specific parts of the framework, such as the I18N & I10N API.
 
 # Platform extensions
