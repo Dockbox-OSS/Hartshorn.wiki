@@ -3,7 +3,7 @@
 - [Gradle](https://github.com/GuusLieben/DarwinServer/wiki/Gradle)
 
 **Developers**
-- [Extensions](https://github.com/GuusLieben/DarwinServer/wiki/Extensions)
+- [Modules](https://github.com/GuusLieben/DarwinServer/wiki/Modules)
 - [I18N & I10N](https://github.com/GuusLieben/DarwinServer/wiki/I18N-and-L10N)
 - [Injection](https://github.com/GuusLieben/DarwinServer/wiki/Injection)
 - [Proxying](https://github.com/GuusLieben/Selene/wiki/Injectable-Proxies)
