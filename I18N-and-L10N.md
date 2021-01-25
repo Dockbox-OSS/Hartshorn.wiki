@@ -23,9 +23,9 @@ Integrated resources define common words, sentences, and styles which occur inte
 
 # Custom resources
 ## Registration
-Creating custom registrations is made as easy as possible. First you need to register a resource class by annotating it with `@Resources`, this allows Selene to collect all known resources during init phases so they can be added to the language configuration file. `@Resources` requires one argument, which is the class of the extension responsible for the resources. For example:
+Creating custom registrations is made as easy as possible. First you need to register a resource class by annotating it with `@Resources`, this allows Selene to collect all known resources during init phases so they can be added to the language configuration file. `@Resources` requires one argument, which is the class of the module responsible for the resources. For example:
 ```java
-@Resources(responsibleExtension = IntegratedServerExtension.class)
+@Resources(module = IntegratedServer.class)
 public class IntegratedServerResources {
     /* .. */
 }
