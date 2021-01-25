@@ -85,7 +85,7 @@ Table playerOneActions = actionsWithPlayerInformation.where(Identifiers.NAME, "P
 ```
 
 ### Advanced Actions: Select
-As we already knew the name of the player, and we were only looking for the moderation actions performed on the player, we now want to select only the moderation actions and the reason they were performed from our `Table`. This way we only keep relevant information in our extension, and remaining data can be disposed of. This can be done using `#select`, taking the identifiers for each column we want to keep.
+As we already knew the name of the player, and we were only looking for the moderation actions performed on the player, we now want to select only the moderation actions and the reason they were performed from our `Table`. This way we only keep relevant information in our module, and remaining data can be disposed of. This can be done using `#select`, taking the identifiers for each column we want to keep.
 ```java
 Table playerOneActionReasons = playerOneActions.select(Identifiers.MODERATION_TYPE, Identifiers.REASON);
 ```
