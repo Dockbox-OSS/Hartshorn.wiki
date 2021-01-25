@@ -3,10 +3,10 @@ Selene uses a multi-module configuration using [Gradle](https://gradle.org/) to 
 Contains the low-level API for Selene, containing only core necessities to be able to work with Selene.
 - **Selene Common** (`selene-common`)  
 Contains default and partial implementations of Selene's API which can be used by platform implementations.
-- **Extensions** (`extensions`)  
-The base for integrated extensions. These are isolated from all platform implementations and only communicate through Selene Core & Common. They typically provide no top-level functionality, and instead offer quicker ways to handle certain actions internally.
+- **Modules** (`modules`)  
+The base for integrated modules. These are isolated from all platform implementations and only communicate through Selene Core & Common. They typically provide no top-level functionality, and instead offer quicker ways to handle certain actions internally.
   - **Sub projects**  
-    All sub-projects of this module represent a unique extension. These are isolated from each other, but dynamically included in platform projects
+    All sub-projects of this module represent a unique module. These are isolated from each other, but dynamically included in platform projects
 - **Sponge 1.12** (`sponge-1.12`)  
 The platform implementation for [Sponge 1.12 API 7](https://github.com/SpongePowered/SpongeForge/).
 
