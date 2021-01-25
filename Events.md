@@ -98,18 +98,18 @@ public void onEvent(Event event, @Getter("getExceptionalValue") @UnwrapOrSkip St
 ```
 <hr>
 
-- `@Provided`: Tries to get the instance of the type through `Selene.getInstance`, unless the parameter is already provided as a event or getter. Supports extension-specific injected types if the listener is a extension and no `value` is provided. If `value` is provided, and is a extension, the provided class is offered as the extension. By default this will not override any pre-existing value unless `overrideExisting` is set to `true`.
+- `@Provided`: Tries to get the instance of the type through `Selene.getInstance`, unless the parameter is already provided as a event or getter. Supports module-specific injected types if the listener is a module and no `value` is provided. If `value` is provided, and is a module, the provided class is offered as the module. By default this will not override any pre-existing value unless `overrideExisting` is set to `true`.
 ```java
 @Listener
 public void onEvent(Event event, @Provided CommandBus bus) { ... }
 ```  
 ```java
 @Listener
-public void onEvent(Event event, @Provided(MyExtension.class) Extension extension) { ... }
+public void onEvent(Event event, @Provided(MyModule.class) Module module) { ... }
 ```
 
 ### Extending annotation processors
-As mentioned, extensions are able to provide custom annotation processors. This can be done by first creating a custom annotation, of which the retention policy makes the annotation available at runtime, and targets parameters:
+As mentioned, modules are able to provide custom annotation processors. This can be done by first creating a custom annotation, of which the retention policy makes the annotation available at runtime, and targets parameters:
 ```java
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.PARAMETER)
@@ -139,7 +139,7 @@ public class TransformStringProcessor extends AbstractEventParamProcessor<Transf
 ```
 
 ## Creating custom events
-While Selene offers a great amount of useful events on its own, extensions provide new functionality which others may wish to listen to. Making custom events is made easy by having only the requirement of implementing `Event`. Selene makes it easy to make advanced events for several purposes, this can be done by extending one of the following types:
+While Selene offers a great amount of useful events on its own, modules provide new functionality which others may wish to listen to. Making custom events is made easy by having only the requirement of implementing `Event`. Selene makes it easy to make advanced events for several purposes, this can be done by extending one of the following types:
 - `Cancellable`: Low level interface providing the required methods for a cancellable event. This allows you to make a cancellable event completely based on custom rules.
 - `Targetable`: Low level interface providing the required methods for a event which targets any entity implementing `Target`. This allows you to make a event which affects (targets) a specific entity.
 - `Filterable`: Low level interface providing the required methods for a event which can be affected by `@Filter`. Indicating the permitted `FilterTypes` which can be applied, and the accepted parameters. Parameters should be property names used internally by the event, and are only used to indicate whether or not a `@Filter` is applicable to the `Filterable`. The `isApplicable()` method takes the `@Filter` instance, which can be used to filter basic information early on using the information available inside the event itself.
