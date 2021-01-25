@@ -12,10 +12,10 @@ The usage declares the command, the arguments, flags, and supported data types. 
 It is also possible to define optional groups, containing only required arguments. For example when defining patterns, let's say we wish to implement a teleport command to teleport to either a player, or teleport the player to a specific position. We can then use the following as usage: `/tp <playername> [<x> <y> <z>]`.
 
 To make this process even easier, the command framework is able to automatically parse arguments into the following 'simple' types: `Boolean`, `Char`, `Double`, `Float`, `Integer`, `Long`, `Short`, `UUID`.  
-Additionally it is possible to parse arguments into more advanced types: `RemainingString`, `Enum`, `Language`, `Extension`, `User`, `Mask`, `Pattern`, `List`, `Location`, `Map`, `Player`, `Resource`, `World`, `WorldEditBlock`. These types are further explained later in this document.
+Additionally it is possible to parse arguments into more advanced types: `RemainingString`, `Enum`, `Language`, `Module`, `User`, `Mask`, `Pattern`, `List`, `Location`, `Map`, `Player`, `Resource`, `World`, `WorldEditBlock`. These types are further explained later in this document.
 
 ## Registering commands
-If a command method is inside a extension type it will automatically be registered to the Command bus. If it is in another class, you'll need to register it to the Command bus manually by providing either a instance of that class or the `Class<T>` type, as seen in the code below:
+If a command method is inside a module type it will automatically be registered to the Command bus. If it is in another class, you'll need to register it to the Command bus manually by providing either a instance of that class or the `Class<T>` type, as seen in the code below:
 ```java
 Class<T> commandHolder = ...
 CommandBus cb = getInstance(CommandBus.class);
@@ -70,7 +70,7 @@ public void commandRequiringBypassPermission(CommandSource src) {
 }
 ```
 ```java
-@Command(aliases = "cmd", usage = "cmd <argument>", permissionKey = "extension.permission")
+@Command(aliases = "cmd", usage = "cmd <argument>", permissionKey = "module.permission")
 public void commandRequiringCustomPermission(CommandSource src) {
     ...
 }
@@ -83,7 +83,7 @@ To easily create custom converters, the `CommandValueConverter<T>` can be used. 
 
 To ensure your types get registered, you need to register your class to be instantiated during early init phases so the added converter types are validated during command processing. To do so, annotated your class with `@ArgumentProvider`. Note that this class will be instantiated and should thus only contain pre-init functionality.
 ```java
-@ArgumentProvider(responsibleExtension = MyExtension.class)
+@ArgumentProvider(module = MyModule.class)
 public final class CustomArgumentConverters {
     
     public static final ArgumentConverter<MyCustomType> CUSTOM = new CommandValueConverter<>(
