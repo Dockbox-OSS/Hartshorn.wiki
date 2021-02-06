@@ -87,6 +87,24 @@ blockVariants.addColumn(BlockIdentifier.COBBLESTONE, cobblestoneVariants)
                 .addColumn(VariantIdentifier.SLAB, "Sandstone Slab"));
 ```
 
+Alternatively, if the Registry is being created dynamically, it may be useful to leverage #getColumnOrCreate, which takes a `RegistryIdentifier` and an optional number of default values for the column to have if it doesn't exist and needs to be created.
+
+```java
+Registry<Registry<String>> blockVariants = new Registry<>();
+
+List<String> blocks = Arrays.asList(
+   "Sandstone Fullblock", "Sandstone Stair", "Sandstone Slab", "Wood Fullblock", "Wood Stair", "Wood Slab");
+
+for (String block : blocks) {
+   TestIdentifier blockIdentifier = this.identifyBlockIdentifier(block);
+   TestIdentifier variantIdentifier = this.identifyVariantIdentifier(block);
+
+   blockVariants.getColumnOrCreate(blockIdentifier, new Registry<>())
+      .first()
+      .ifPresent(registry -> registry.addData(variantIdentifier, block));
+}
+```
+
 Accessing information can be done using #getMatchingColumns in conjunction with `RegistryColumn<V>`'s #mapToSingleList. Using #mapToSingleList prevents you from ending up with Lists inside of Lists, instead, the resulting collection of that method is merged into a single `RegistryColumn<V>`. Some useful examples are demonstrated below:
 
 Get all the cobblestone fullblocks in the Registry.
