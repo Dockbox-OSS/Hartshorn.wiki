@@ -11,7 +11,7 @@
 **Core APIs**
 - `WIP` [Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
 - `WIP` [Chest UI](https://github.com/GuusLieben/DarwinServer/wiki/Chest-UI)
-- `WIP` [Entities](https://github.com/GuusLieben/DarwinServer/wiki/Entities)
+- [Entities](https://github.com/GuusLieben/DarwinServer/wiki/Entities)
 - `WIP` [Items](https://github.com/GuusLieben/DarwinServer/wiki/Items)
 
 **Core Utilities**
