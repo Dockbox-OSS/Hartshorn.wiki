@@ -13,6 +13,7 @@
 - `WIP` [Chest UI](https://github.com/GuusLieben/DarwinServer/wiki/Chest-UI)
 - [Entities](https://github.com/GuusLieben/DarwinServer/wiki/Entities)
 - `WIP` [Items](https://github.com/GuusLieben/DarwinServer/wiki/Items)
+- [Maps](https://github.com/GuusLieben/DarwinServer/wiki/Maps)
 
 **Core Utilities**
 - [File management](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
