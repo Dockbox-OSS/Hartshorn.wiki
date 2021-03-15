@@ -46,7 +46,7 @@ Path categoryConfigFile = cm.getConfigFile(ex, "categories");
 # Preparing data models - XStreamManager
 The XStreamManager accepts any POJO. Recursive references are handled appropriately, however you may wish to ignore or alias certain fields and types. Annotating any field with `@Ignore` will omit the field from being saved and loaded by the FileManager. Additionally, annotating any field or type with `@Alias` will ensure the alias is used when writing to XML. This is especially useful if you want your data file to remain human readable, as types without an alias are stored as `com.example.Object`.
 ```java
-@Alias("module-config")
+@Metadata(alias = "module-config")
 public class SampleModuleConfig {
 
     @Alias("lang")
