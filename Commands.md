@@ -76,26 +76,6 @@ public void commandRequiringCustomPermission(CommandSource src) {
 }
 ```
 
-# Argument converters
-Argument converters allow for additional control of the Command API interaction. To create custom converters and argument data types, you can create a instance of `ArgumentConverter<T>`, `T` being the resulting data type. The `AbstractArgumentConverter` takes care of key handling and automatically registers the converter to the registry. To manually register a converter, use `ArgumentConverterRegistry.registerConverter`.  
-
-To easily create custom converters, the `CommandValueConverter<T>` can be used. This type uses only the value of a command argument and offers it to a given converter `Function<String, Exceptional<T>>`. This also takes care of suggestion provisions by accepting a optional `Function<String, Collection<String>>` which also takes the value of a command argument, and returns any valid suggestions to be shown to the user when they press [tab].  
-
-To ensure your types get registered, you need to register your class to be instantiated during early init phases so the added converter types are validated during command processing. To do so, annotated your class with `@ArgumentProvider`. Note that this class will be instantiated and should thus only contain pre-init functionality.
-```java
-@ArgumentProvider(module = MyModule.class)
-public final class CustomArgumentConverters {
-    
-    public static final ArgumentConverter<MyCustomType> CUSTOM = new CommandValueConverter<>(
-        MyCustomType.class,
-        in -> /* .. converter logic .. */ out,
-        in -> /* .. suggestion logic .. */ out,
-        "custom", "mycustomtype"
-    );
-
-}
-```
-
 # CommandContext
 To provide all information required to succesfully handle command execution, all context is passed into the executing method. The context provides information about:
 - The command itself (usage)
@@ -109,7 +89,8 @@ Additionally it allows developers to parse or convert arguments and flags using 
 ## Argument parsing
 In the command usage you can define the types of arguments. Selene automatically parses these objects for you in the background, allowing you to easily obtain your instance using the following:
 ```java
-ctx.getArgument("targetPlayer", Player.class);
+Player player = ctx.get("targetPlayer");
+String message = ctx.get("message");
 ```
 Sometimes, however, it may be necessary to perform additional parsing on the type. This can be done using any implementation of `AbstractTypeArgumentParser`. All default types as mentioned in the command usage chapter have a dedicated parser available in [Selene Common](https://github.com/GuusLieben/Selene/tree/master/selene-common/src/main/kotlin/org/dockbox/selene/core/impl/command/parse).
 
