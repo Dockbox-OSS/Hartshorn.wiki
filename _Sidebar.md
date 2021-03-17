@@ -18,6 +18,7 @@
 **Core Utilities**
 - [File management](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
 - [Commands](https://github.com/GuusLieben/DarwinServer/wiki/Commands)
+  - [Command Arguments](https://github.com/GuusLieben/Selene/wiki/Command-Arguments)
 - [Events](https://github.com/GuusLieben/DarwinServer/wiki/Events)
 - `WIP` [Discord Integration](https://github.com/GuusLieben/DarwinServer/wiki/Discord)
 - `WIP` [Text](https://github.com/GuusLieben/DarwinServer/wiki/Text)
