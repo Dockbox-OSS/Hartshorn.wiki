@@ -9,7 +9,7 @@
 - [Proxying](https://github.com/GuusLieben/Selene/wiki/Injectable-Proxies)
 
 **Core APIs**
-- `WIP` [Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
+- [Bossbars](https://github.com/GuusLieben/DarwinServer/wiki/Bossbars)
 - `WIP` [Chest UI](https://github.com/GuusLieben/DarwinServer/wiki/Chest-UI)
 - [Entities](https://github.com/GuusLieben/DarwinServer/wiki/Entities)
 - `WIP` [Items](https://github.com/GuusLieben/DarwinServer/wiki/Items)
