@@ -17,6 +17,7 @@
 
 **Core Utilities**
 - [File management](https://github.com/GuusLieben/DarwinServer/wiki/File-management)
+  - [Persistent models](https://github.com/GuusLieben/Selene/wiki/Persistent-data-models)
 - [Commands](https://github.com/GuusLieben/DarwinServer/wiki/Commands)
   - [Command Arguments](https://github.com/GuusLieben/Selene/wiki/Command-Arguments)
   - [Command Context](https://github.com/GuusLieben/Selene/wiki/Command-Context)
