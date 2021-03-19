@@ -67,4 +67,21 @@ boolean isDenied = plot.hasMembership(player, PlotMembership.DENIED);
 ```
 
 ## Events
-TODO
+The Plots module also provides a variety of plot events, offering the ability to act before certain actions are performed.
+### Flag events
+- `PlotFlagAddedEvent`: Fired before a flag is added to a plot (_Cancellable_)
+- `PlotFlagRemovedEvent`: Fired before a flag is removed from a plot (_Cancellable_)
+
+### Membership events
+- `ClaimPlotEvent`: Fired before a plot is claimed, setting the membership of the player to `Owner` (_Cancellable_)
+- `PlotMembershipChangedEvent`: Fired before the membership of a player is changed.
+
+### Merge events
+- `PlotMergeEvent`: Fired before a plot is manually merged by the plot owner (_Cancellable_)
+- `PlotAutoMergeEvent`: Fired before a plot is automatically merged, typically by a plugin (_Cancellable_)
+- `PlotUnlinkEvent`: Fired before a plot is unlinked (unmerged) by the plot owner (_Cancellable_)
+
+### Other events
+- `ClearPlotEvent`: Fired before a plot is cleared, providing the world and coordinates of the plot instead of the `Plot` instance (_Cancellable_)
+- `DeletePlotEvent`: Fired before a plot is deleted, providing the world and coordinates of the plot instead of the `Plot` instance (_Cancellable_)
+- `PlotChangePropertyEvent`: Fired before a plot property is changed (floor, border, etc)
