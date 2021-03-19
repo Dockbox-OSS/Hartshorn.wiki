@@ -33,7 +33,10 @@ all sources within Selene. To generate these JavaDocs yourself, use `gradle aggr
 
 ## Development Server
 Selene contains pre-made servers for its supported platforms, with automatic build distributions towards those platforms. 
-These servers are included in the `servers` submodule. Depending on your Git client these may not be cloned directly, to ensure their availability use `git clone --recurse-submodules https://github.com/GuusLieben/Selene.git`.
+These servers can be generated using the appropriate `downloadDevServer` task for each relevant platform module. 
+This automatically downloads the appropriate server files from their respective authors/approved CDNs, see [this PR](https://github.com/GuusLieben/Selene/pull/214) for more details.
 
 To run the server, we recommend using [IntelliJ IDEA](https://www.jetbrains.com/idea/). 
 Each relevant platform module will have a `runDevServer` task which prepares and executes the development server for that platform.
+The `runDevServer` exposes a debugging socket on port 5005. Using IntelliJ IDEA you can manually attach your debugger once the task starts
+(the IDE will notify you of this). To attach automatically, we recommend the use of [AttachMe](https://plugins.jetbrains.com/plugin/13263-attachme).
