@@ -36,23 +36,3 @@ The argument pattern can be set by providing the `pattern` value in the `@Custom
 @CustomParameter(value = "shape", pattern = HashtagParameterPattern.class)
 public class Shape { ... }
 ```
-
-### Variable argument lengths / optional arguments
-While the default behavior is to look up a single available constructor, it may occur a developer also needs a secondary constructor for internal use, or they may wish to have two argument constructors. To resolve this it is possible to annotate a constructor with `@ParameterConstruction`, indicating it can be used for construction. This is only required when there is more than one constructor present in the class.  
-Each constructor can then carry a different amount of parameters, one limitation however is that two annotated constructors cannot have the same amount of parameters, due to the absence of known types when constructing the argument instance.
-```java
-@ParameterConstruction
-public Shape(int sides) {
-    this.name = sides + "-sided shape";
-    this.sides = sides;
-}
-
-@ParameterConstruction
-public Shape(String name, int sides) {
-    this.name = name;
-    this.sides = sides;
-}
-```
-The above example can then be used as:
-- `#pattern[square][4]` which produces `Shape{name='square', sides=4}`
-- `#pattern[6]` which produces `Shape{name='6-sided shape', sides=6}`
