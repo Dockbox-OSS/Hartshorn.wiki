@@ -10,12 +10,12 @@ Using the `Exceptional<T>` is similar to the usage of `Optional<T>`. Some exampl
 You can wrap an existing Optional<T> by using .ofOptional
 ```java
 Optional<String> optional = null;
-Exceptional<String> exceptional = Exceptional.ofOptional(optional);
+Exceptional<String> exceptional = Exceptional.of(optional);
 ```
 
 You can use suppliers to obtain values directly. Any Throwables thrown inside this supplier are automatically captured.
 ```java
-Exceptional<String> exceptional = Exceptional.ofSupplier(() -> {
+Exceptional<String> exceptional = Exceptional.of(() -> {
     // ...
     return "Exceptionals are awesome!";
 });
@@ -28,19 +28,19 @@ Exceptional<String> exceptional = Exceptional.of("Value"); // Value is present, 
 Exceptional<String> exceptional = Exceptional.of(new UnsupportedOperationException()); // Error is present, value is not
 ```
 
-Similar to how you check if a value is present, you can use .errorPresent() to see if a Throwable type is present
+Similar to how you check if a value is present, you can use .caught() to see if a Throwable type is present
 ```java
-boolean isErrorPresent = exceptional.errorPresent();
+boolean isErrorPresent = exceptional.caught();
 ```
 
-You can get the Throwable inside the Exceptional<T> by using .getError()
+You can get the Throwable inside the Exceptional<T> by using .error()
 ```java
-Throwable throwable = exceptional.getError();
+Throwable throwable = exceptional.error();
 ```
 
-Similar to how you can perform certain actions on value presence, you can use .ifErrorPresent()
+Similar to how you can perform certain actions on value presence, you can use .caught()
 ```java
-exceptional.ifErrorPresent(error -> {
+exceptional.caught(error -> {
     // ...
 });
 ```
@@ -57,44 +57,44 @@ String o = exceptional.rethrow().get();
 
 Exceptionals return their instance after a presence supplier. This way you can chain value and error checks.
 ```java
-exceptional.ifPresent(value -> {
+exceptional.present(value -> {
     // ...
-}).ifErrorPresent(error -> {
+}).caught(error -> {
     // ...
 });
 ```
 
-If you want to perform a certain action if a value is present, and rethrow if a Throwable is present, you can chain .ifPresent() and .rethrow()
+If you want to perform a certain action if a value is present, and rethrow if a Throwable is present, you can chain .present() and .rethrow()
 ```java
-exceptional.ifPresent(value -> {
+exceptional.present(value -> {
     // ...
 }).rethrow();
 ```
 
 You can also check if a value is absent, and provide a Runnable to use if it is
 ```java
-boolean isAbsent = exceptional.isAbsent();
-exceptional.ifAbsent(() -> {
+boolean isAbsent = exceptional.absent();
+exceptional.absent(() -> {
     // ...
 });
 ```
 
-If you want to check if an error is absent, you can use .ifErrorAbsent()
+If you want to check if an error is absent, you can use .empty()
 ```java
-exceptional.ifErrorAbsent(() -> {
+exceptional.empty(() -> {
     // ...
 });
 ```
 
-Like the .ifErrorPresent() method, .ifAbsent() and .ifErrorAbsent() can also be chained
+Like the .caught() method, .absent() and .empty() can also be chained
 ```java
-exceptional.ifPresent(value -> {
+exceptional.present(value -> {
     // ...
-}).ifAbsent(() -> {
+}).absent(() -> {
     // ...
-}).ifErrorPresent(error -> {
+}).caught(error -> {
     // ...
-}).ifErrorAbsent(() -> {
+}).empty(() -> {
     // ...
 });
 ```
