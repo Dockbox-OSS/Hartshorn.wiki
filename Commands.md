@@ -34,10 +34,10 @@ To create a simple command without sub-commands, you can annotate any method wit
 ## Type commands
 Type commands allow you to create sub-commands easily. This is done my defining a parent command by annotating the type itself with `@Command`. Any method inside the type, annotated with `@Command` will then be registered as child commands. A special thing to note here is that you will _not_ have to define the parent command alias in the method commands. A example of this can be seen in the code below:
 ```java
-@Command(aliases = {"cmd", "command"}, usage = "cmd")
+@Command(aliases = {"cmd", "command"})
 public class SampleMethodHolder {
 
-    @Command(aliases = "child", usage = "child <argument>")
+    @Command(aliases = "child", usage = "<argument>")
     public void childCommand(CommandSource src, CommandContext ctx) {
         ...
     }
@@ -45,7 +45,7 @@ public class SampleMethodHolder {
 ```
 You may also want to perform a specific action for the parent command, to do so annotate a method with `@Command` leaving the aliases argument empty. The usage can still be filled in case you wish to use arguments there. A example of this can be seen in the code below:
 ```java
-@Command(aliases = {"cmd", "command"}, usage = "cmd")
+@Command(aliases = {"cmd", "command"})
 public class SampleMethodHolder {
 
     @Command(aliases = "", usage = "[argument]")
@@ -53,7 +53,7 @@ public class SampleMethodHolder {
         ...
     }
 
-    @Command(aliases = "child", usage = "child <argument>")
+    @Command(aliases = "child", usage = "<argument>")
     public void childCommand(CommandSource src, CommandContext ctx) {
         ...
     }
@@ -70,8 +70,22 @@ public void commandRequiringBypassPermission(CommandSource src) {
 }
 ```
 ```java
-@Command(aliases = "cmd", usage = "cmd <argument>", permissionKey = "module.permission")
+@Command(aliases = "cmd", usage = "<argument>", permission = "module.permission")
 public void commandRequiringCustomPermission(CommandSource src) {
     ...
+}
+```
+Permissions are automatically generated if no explicit key is provided. This is done in the format `selene.$owner.$alias`.
+```java
+@Module // ID is 'command'
+public class CommandModule {
+
+    // Permission is 'selene.command.sample'
+    @Command("sample")
+    public void run(CommandSource src) { ... }
+
+    // Permissions are : 'selene.command.primary' and 'selene.command.secondary'
+    @Command({"primary", "secondary"})
+    public void run2(CommandSource src) { ... }
 }
 ```
