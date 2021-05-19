@@ -1,14 +1,4 @@
-Selene uses a multi-module configuration using [Gradle](https://gradle.org/) to separate implementations and core definitions. Each module is responsible for one thing, and one thing only. Current modules are:
-- **Selene Core** (`selene-core`)  
-Contains the low-level API for Selene, containing only core necessities to be able to work with Selene.
-- **Selene Common** (`selene-common`)  
-Contains default and partial implementations of Selene's API which can be used by platform implementations.
-- **Modules** (`modules`)  
-The base for integrated modules. These are isolated from all platform implementations and only communicate through Selene Core & Common. They typically provide no top-level functionality, and instead offer quicker ways to handle certain actions internally.
-  - **Sub projects**  
-    All sub-projects of this module represent a unique module. These are isolated from each other, but dynamically included in platform projects
-- **Sponge 1.12** (`sponge-1.12`)  
-The platform implementation for [Sponge 1.12 API 7](https://github.com/SpongePowered/SpongeForge/).
+Selene uses a multi-module configuration using [Gradle](https://gradle.org/) to separate implementations and core definitions. Each module is responsible for one thing, and one thing only. Each module contains only the required dependencies for that module, so it can be used separately from the rest of Selene if required.
 
 ## Prerequisites
 - [Java](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html) 8
@@ -21,7 +11,7 @@ The platform implementation for [Sponge 1.12 API 7](https://github.com/SpongePow
 | Test server                | [`runDevServer`](https://github.com/GuusLieben/Selene/wiki/Gradle#development-server) |
 
 ## Building
-Selene uses Gradle **6.x** to automate builds, performing several steps before and after a build has completed.  
+Selene uses a custom Gradle **5.6** wrapper to automate builds, performing several steps before and after a build has completed.  
 __Note:__ If you do not have [Gradle] installed then use ./gradlew for Unix systems or Git Bash and gradlew.bat for Windows systems in place of any 'gradle' command.  
 Use `gradle build` to build all Selene modules, build artifacts can then be found under `/dist/` in the base directory 
 where you cloned Selene. Builds are versioned by date and by commit hash, with the artifact following the format `$archivesBaseName-$commitHash-$date.jar`.
