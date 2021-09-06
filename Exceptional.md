@@ -1,7 +1,7 @@
 Since Java 1.8 introduced the `Optional<T>` type, null safe operations can more easily be enforced by returning this type instead of a nullable value.  
 However sometimes it is useful for developers to know why a certain value was not returned (absent), usually this is because of an exception inside a method.
 
-To resolve this, Selene introduces the `Exceptional<T>` type. It is designed similar to `Optional<T>`, with the addition of it being able to store a `Throwable` alongside any value.  
+To resolve this, Hartshorn introduces the `Exceptional<T>` type. It is designed similar to `Optional<T>`, with the addition of it being able to store a `Throwable` alongside any value.  
 This allows you to get more information about why a value was absent, so you can inform the player of this in a human readable way.
 
 Using the `Exceptional<T>` is similar to the usage of `Optional<T>`. Some examples are illustrated below.
