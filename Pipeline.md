@@ -194,9 +194,9 @@ private Pipeline<Event> eventBus = new Pipeline<>();
 
 public void registerListeners(Object listener) {
     // Returns a collection of all the methods in the listener object annotated with @Listener.
-    Collection<Method> methods = SeleneUtils.getAnnotedMethods(listener.getClass(), Listener.class, l -> true);
+    Collection<MethodContext<?, ?>> methods = TypeContext.of(listener).methods(Listener.class);
 
-    for (Method method : methods) {
+    for (MethodContext<?, ?>method : methods) {
         this.eventBus.addPipe(ListenerPipe.of(input -> method.invoke(listener, input)));
     }
 }
