@@ -1,4 +1,4 @@
-To easily bind certain actions or listeners to a tool, similar to WorldEdit's [Tools](https://worldedit.enginehub.org/en/latest/usage/tools/tools/), Selene offers a simple way to create tools through the `Tool Binding` module. The module is part of Selene's integrated module set.
+To easily bind certain actions or listeners to a tool, similar to WorldEdit's [Tools](https://worldedit.enginehub.org/en/latest/usage/tools/tools/), Hartshorn offers a simple way to create tools through the `Tool Binding` module.
 
 It provides an easy way to bind executable actions to `Item<?>`s through a publicly available dynamic `Key`. Tools can be bound to anything that isn't a block, and isn't `Item.AIR` (aka 'None').
 
