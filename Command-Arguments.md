@@ -20,7 +20,7 @@ public final class CustomArgumentConverters {
 
 # Custom parameters
 __(Module: Command Parameters)__  
-In Selene it is possible to use a automatically detectable annotation for command types, `@CustomParameter`. When a type is annotated with this annotation, its constructor(s) could be used to create an instance which can then be passed into the command executor.  
+In Hartshorn it is possible to use a automatically detectable annotation for command types, `@CustomParameter`. When a type is annotated with this annotation, its constructor(s) could be used to create an instance which can then be passed into the command executor.  
 ```java
 @CustomParameter("shape")
 public class Shape {
