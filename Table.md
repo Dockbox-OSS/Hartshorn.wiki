@@ -1,7 +1,7 @@
 Sometimes it can be useful to access data in a relational model. For example when transforming database values to Java objects. Often this data will have a relational structure, which can be tedious to perform using DTO's if the dataset isn't large enough to warrant such transactions. The `Table` data structure provides an easy and efficient way to store database tables which can be joined, filtered, sorted, and more.
 
 ## Column Identifiers
-A `Table` stores data in a similar fashion to regular SQL tables. Each `Table` has a set of columns which are identified by `ColumnIdentifier<T>`s. The `ColumnIdentifier<T>` indicates the identifier, but also the data type of a given column. As `ColumnIdentifier<T>` holds a generic type, it cannot currently be implemented by enums. To resolve this Selene offers a `SimpleColumnIdentifier<T>` type, which can be defined as follows:
+A `Table` stores data in a similar fashion to regular SQL tables. Each `Table` has a set of columns which are identified by `ColumnIdentifier<T>`s. The `ColumnIdentifier<T>` indicates the identifier, but also the data type of a given column. As `ColumnIdentifier<T>` holds a generic type, it cannot currently be implemented by enums. To resolve this Hartshorn offers a `SimpleColumnIdentifier<T>` type, which can be defined as follows:
 ```java
 public class Identifiers {
     public static final ColumnIdentifier<Object> IDENTIFIER = new SimpleColumnIdentifier<>("identifier", Object.class);
