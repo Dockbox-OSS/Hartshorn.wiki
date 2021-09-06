@@ -1,4 +1,4 @@
-Selene offers the ability to interact with optional plot plugins on a server through a safe and abstracted API. The API offers a variety of plot-related events, plot flags and persistence, and more. A single plot, whether it is claimed or not, is represented by a `Plot` instance offering access to a potential plot owner, the flags and properties of that plot, getting locations various plot aspects, etc.
+Hartshorn offers the ability to interact with optional plot plugins on a server through a safe and abstracted API. The API offers a variety of plot-related events, plot flags and persistence, and more. A single plot, whether it is claimed or not, is represented by a `Plot` instance offering access to a potential plot owner, the flags and properties of that plot, getting locations various plot aspects, etc.
 
 ## Flags
 A plot can have a variety of flags set, representing anything from the plot name to the weather inside the plot region. Each flag has an id, description, and a type. The id is what can typically be used by a player to set the flag. The description is typically provided to the player when they request more information for the specific flag.  
