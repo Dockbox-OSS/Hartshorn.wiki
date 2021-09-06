@@ -23,17 +23,17 @@ Map<Integer[], CustomMap> maps = CustomMap.of(multiImage, owner);
 Additionally, it is possible to get an existing `CustomMap` using its `mapId`, or from an existing `Item` instance
 ```java
 int mapId = 1;
-CustomMap map = Selene.provide(CustomMapService.class).getById(mapId);
+CustomMap map = context.get(CustomMapService.class).getById(mapId);
 ```
 ```java
 Item item = player.getItemInHand(Hand.MAIN_HAND).get();
-CustomMap map = Selene.provide(CustomMapService.class).derive(item).get();
+CustomMap map = context.get(CustomMapService.class).derive(item).get();
 ```
 
 Finally, you can also get all maps owned by a given `Identifiable`
 ```java
 Identifiable owner = ...;
-Collection<CustomMap> maps = Selene.provide(CustomMapService.class).getFrom(owner);
+Collection<CustomMap> maps = context.get(CustomMapService.class).getFrom(owner);
 ```
 
 To allow developers to easily prepare images to be uploaded to maps, a new `ImageUtil` class was added. This class allows for various types of manipulation on images:
